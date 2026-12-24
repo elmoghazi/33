@@ -89,6 +89,45 @@ body { font-size: 16px; }
   .footer-bottom { font-size: 10px; }
 }
   </style>
+  <style>
+.auth-modal.modal{width:min(460px,100%);padding:36px 38px 28px;border:1px solid #e8eadf;border-radius:18px;background:#fffefa;box-shadow:0 28px 90px #10281e55}
+.auth-modal .modal-close{left:18px;top:17px;width:36px;height:36px;border-radius:50%;background:#f2f3ed;color:#64735e;font-size:22px;transition:background .2s,color .2s}
+.auth-modal .modal-close:hover{background:#e8eddf;color:#244a39}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}
+.auth-brand-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#e8edde;color:#214c3d;font-size:26px}
+.auth-brand-name{color:#193b32;font-size:14px;font-weight:800;line-height:1.35}
+.auth-brand-name small{display:block;color:#92988b;font-size:10px;font-weight:500;letter-spacing:.3px}
+.auth-heading{margin-bottom:20px}
+.auth-heading .modal-kicker{display:inline-flex;align-items:center;gap:7px;color:#788b60;font-size:12px;font-weight:700}
+.auth-heading .modal-kicker:before{content:'';width:7px;height:7px;border-radius:50%;background:#94a875}
+.auth-heading h2{margin:5px 0;color:#203e34;font-size:25px;line-height:1.5;font-weight:800}
+.auth-heading h2 em{font-style:normal;color:#829567}
+.auth-heading .modal-description{margin:0;color:#828a7d;font-size:13px}
+.auth-role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px}
+.auth-role-tabs .role-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #e6e9df;border-radius:9px;background:#fff;color:#737c70;font-size:13px;font-weight:700;transition:border-color .2s,background .2s,color .2s}
+.auth-role-tabs .role-tab span{font-size:16px}
+.auth-role-tabs .role-tab.active{border-color:#9dac83;background:#f1f4e9;color:#284936;box-shadow:0 0 0 2px #e6ecd9}
+.auth-form label{display:block;margin:13px 0 6px;color:#485a49;font-size:12px;font-weight:700}
+.auth-input-wrap{display:flex;align-items:center;min-height:49px;gap:10px;padding:0 13px;border:1px solid #e1e5da;border-radius:9px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.auth-input-wrap:focus-within{border-color:#8fa173;box-shadow:0 0 0 3px #e8eddf}
+.auth-input-icon{flex:0 0 auto;color:#879579;font-size:16px}
+.auth-input-wrap input{width:100%;min-width:0;border:0!important;outline:0!important;padding:10px 0!important;background:transparent!important;box-shadow:none!important;color:#263f33;font-size:14px!important;direction:ltr;text-align:left}
+.auth-input-wrap input::placeholder{color:#a7ada2}
+.auth-password-toggle{flex:0 0 auto;border:0;background:transparent;color:#72845e;padding:5px;font-size:11px;font-weight:700}
+.auth-password-hint{margin:6px 2px 0;color:#8e9589;font-size:10px}
+.auth-submit{width:100%;min-height:49px;margin-top:20px;border-radius:9px;background:#214c3d;color:#fff;font-size:14px;font-weight:800;box-shadow:0 8px 18px #214c3d22}
+.auth-submit:hover{background:#2f614d}
+.auth-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.auth-feedback{display:none;margin:13px 0 0;padding:9px 11px;border-radius:8px;background:#fff3e8;color:#8b573b;font-size:12px;line-height:1.7}
+.auth-feedback.visible{display:block}
+.auth-feedback.success{background:#eff5e8;color:#4b6840}
+.auth-switch{margin:18px 0 0;text-align:center;color:#81897d;font-size:12px}
+.auth-switch button{border:0;background:transparent;color:#627a4d;font-size:12px;font-weight:800;padding:0 3px}
+.auth-switch button:disabled{display:none}
+.auth-admin-note{margin:14px 0 0;text-align:center;color:#9a9e93;font-size:10px}
+.auth-modal [hidden]{display:none!important}
+@media(max-width:480px){.auth-modal.modal{padding:30px 23px 24px;border-radius:15px}.auth-heading h2{font-size:22px}.auth-brand{margin-bottom:20px}}
+  </style>
 </head>
 <body>
   <div class="announcement"><span class="announcement-dot"></span> منصة ساحل سليم — كل ما يهمك في ساحل سليم في مكان واحد</div>
@@ -176,7 +215,7 @@ body { font-size: 16px; }
 
   <footer class="site-footer"><div class="page-wrap footer-main"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 19 21 6l16 13v17H25V24h-8v12H5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M2 19 21 3l19 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="brand-name">سوق <strong>ساحل سليم</strong><small>منك وإليك</small></span></a><p>منصة محلية تجمعنا، وتفتح مساحة لكل فكرة وفرصة في مركز ساحل سليم.</p><div class="footer-links"><a href="#properties">العقارات</a><a href="#rentals">الإيجارات</a><a href="#coding">البرمجة</a><a href="#community">مجتمعنا</a><a href="#news">الأخبار</a><button data-open-login>دخول الأعضاء</button></div></div><div class="page-wrap footer-bottom"><span>© ٢٠٢٦ سوق ساحل سليم. مجتمعنا يجمعنا.</span><span>صُنع بكل محبة لأهل ساحل سليم <b>♥</b></span></div></footer>
 
-  <div class="modal-backdrop" id="loginModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><button class="modal-close" data-close-modal aria-label="إغلاق">×</button><div class="modal-brand">⌂</div><span class="modal-kicker">أهلاً بيك في بيتك</span><h2 id="loginTitle">دخول <em>سوق ساحل سليم</em></h2><p class="modal-description">سجّل دخولك وتواصل مع مجتمعك المحلي.</p><div class="role-tabs"><button class="role-tab active" data-role="member">عضو</button><button class="role-tab" data-role="admin">إدارة</button></div><form id="loginForm"><label for="emailInput">البريد الإلكتروني</label><input id="emailInput" type="email" placeholder="name@example.com" required><label for="passwordInput">كلمة المرور</label><input id="passwordInput" type="password" placeholder="••••••••" minlength="12" required><button class="button button-green modal-submit" type="submit">دخول كـ <span id="roleLabel">عضو</span> <b>←</b></button></form><p class="modal-note" id="loginMessage">ليس لديك حساب؟ <button id="signupToggle">أنشئ حساباً جديداً</button></p><p class="modal-disclaimer">تسجيل الدخول محمي ويتم التحقق من صلاحيات الإدارة على الخادم.</p></section></div>
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true"><section class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><button class="modal-close" data-close-modal aria-label="إغلاق">×</button><div class="auth-brand"><span class="auth-brand-mark" aria-hidden="true">⌂</span><span class="auth-brand-name">سوق ساحل سليم<small>مجتمعنا يجمعنا</small></span></div><div class="auth-heading"><span class="modal-kicker">أهلاً بيك في بيتك</span><h2 id="loginTitle"><span id="authTitleLead">أهلاً بعودتك</span> <em id="authTitleEm">للمجتمع</em></h2><p class="modal-description" id="authDescription">سجّل دخولك وتواصل مع مجتمعك المحلي.</p></div><div class="role-tabs auth-role-tabs" role="group" aria-label="نوع الحساب"><button class="role-tab active" type="button" data-role="member" aria-pressed="true"><span aria-hidden="true">●</span> عضو</button><button class="role-tab" type="button" data-role="admin" aria-pressed="false"><span aria-hidden="true">◆</span> إدارة</button></div><form id="loginForm" class="auth-form"><label for="emailInput">البريد الإلكتروني</label><div class="auth-input-wrap"><span class="auth-input-icon" aria-hidden="true">@</span><input id="emailInput" type="email" placeholder="name@example.com" autocomplete="email" required></div><label for="passwordInput">كلمة المرور</label><div class="auth-input-wrap"><span class="auth-input-icon" aria-hidden="true">●</span><input id="passwordInput" type="password" placeholder="كلمة المرور" autocomplete="current-password" required><button class="auth-password-toggle" id="passwordToggle" type="button" aria-label="إظهار كلمة المرور">إظهار</button></div><p class="auth-password-hint" id="passwordHint" hidden>يجب أن تتكون كلمة المرور من 12 حرفاً على الأقل وتحتوي على حرف كبير وصغير ورقم ورمز.</p><button class="button auth-submit" id="authSubmit" type="submit"><span id="authSubmitText">دخول كـ عضو</span><span aria-hidden="true">←</span></button></form><p class="auth-feedback" id="loginMessage" role="status" aria-live="polite"></p><p class="auth-switch"><span id="authSwitchPrompt">ليس لديك حساب؟</span> <button id="signupToggle" type="button">إنشاء حساب جديد</button></p><p class="auth-admin-note" id="authAdminNote">يتم التحقق من الحساب والصلاحية مباشرة من الخادم.</p></section></div>
   <div class="modal-backdrop" id="categoryModal" aria-hidden="true"><section class="modal category-modal" role="dialog" aria-modal="true" aria-labelledby="categoryTitle"><button class="modal-close" data-close-modal aria-label="إغلاق">×</button><div class="modal-brand">＋</div><span class="modal-kicker">أفكاركم تصنع منصتنا</span><h2 id="categoryTitle">اقترح <em>قسماً جديداً</em></h2><p class="modal-description">إيه القسم اللي تحب تشوفه على سوق ساحل سليم؟</p><form id="categoryForm"><label for="categoryName">اسم القسم</label><input id="categoryName" type="text" placeholder="مثال: دليل الحرف والخدمات" maxlength="35" required><label for="categoryDescription">وصف مختصر</label><textarea id="categoryDescription" placeholder="احكيلنا القسم ده هيقدم إيه لأهل المركز" maxlength="100" rows="3"></textarea><button class="button button-green modal-submit" type="submit">إضافة القسم <b>←</b></button></form><p class="modal-disclaimer">سيظهر الاقتراح على جهازك كتجربة أولية.</p></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
@@ -232,13 +271,71 @@ document.addEventListener('keydown', (event) => {
 });
 
 let selectedRole = 'member';
+let isRegisterMode = false;
+
+function showAuthMessage(message, isSuccess = false) {
+  const messageElement = document.getElementById('loginMessage');
+  messageElement.textContent = message;
+  messageElement.classList.toggle('visible', Boolean(message));
+  messageElement.classList.toggle('success', isSuccess);
+}
+
+function setAuthMode(registerMode) {
+  isRegisterMode = registerMode && selectedRole !== 'admin';
+  document.getElementById('authTitleLead').textContent = isRegisterMode
+    ? 'انضم إلى'
+    : 'أهلاً بعودتك';
+  document.getElementById('authTitleEm').textContent = isRegisterMode
+    ? 'مجتمعنا'
+    : 'للمجتمع';
+  document.getElementById('authDescription').textContent = isRegisterMode
+    ? 'أنشئ حسابك وابدأ التواصل مع أهل ساحل سليم.'
+    : 'سجّل دخولك وتواصل مع مجتمعك المحلي.';
+  document.getElementById('authSubmitText').textContent = isRegisterMode
+    ? 'إنشاء حساب عضو'
+    : `دخول كـ ${selectedRole === 'admin' ? 'الإدارة' : 'عضو'}`;
+  document.getElementById('authSwitchPrompt').textContent = isRegisterMode
+    ? 'لديك حساب بالفعل؟'
+    : 'ليس لديك حساب؟';
+  document.getElementById('signupToggle').textContent = isRegisterMode
+    ? 'تسجيل الدخول'
+    : 'إنشاء حساب جديد';
+  document.getElementById('passwordHint').hidden = !isRegisterMode;
+  document.getElementById('passwordInput').minLength = isRegisterMode ? 12 : 1;
+  document.getElementById('passwordInput').autocomplete = isRegisterMode
+    ? 'new-password'
+    : 'current-password';
+  document.getElementById('authAdminNote').textContent = selectedRole === 'admin'
+    ? 'حساب الإدارة يُنشأ ويُدار من الخادم فقط.'
+    : 'يتم التحقق من الحساب والصلاحية مباشرة من الخادم.';
+  showAuthMessage('');
+}
+
 document.querySelectorAll('.role-tab').forEach((tab) => {
   tab.addEventListener('click', () => {
-    document.querySelectorAll('.role-tab').forEach((item) => item.classList.remove('active'));
+    document.querySelectorAll('.role-tab').forEach((item) => {
+      item.classList.remove('active');
+      item.setAttribute('aria-pressed', 'false');
+    });
     tab.classList.add('active');
+    tab.setAttribute('aria-pressed', 'true');
     selectedRole = tab.dataset.role;
-    document.getElementById('roleLabel').textContent = selectedRole === 'admin' ? 'الإدارة' : 'عضو';
+    if (selectedRole === 'admin') setAuthMode(false);
+    else setAuthMode(isRegisterMode);
   });
+});
+
+document.getElementById('signupToggle').addEventListener('click', () => {
+  if (selectedRole === 'admin') return;
+  setAuthMode(!isRegisterMode);
+});
+
+document.getElementById('passwordToggle').addEventListener('click', (event) => {
+  const passwordInput = document.getElementById('passwordInput');
+  const shouldShow = passwordInput.type === 'password';
+  passwordInput.type = shouldShow ? 'text' : 'password';
+  event.currentTarget.textContent = shouldShow ? 'إخفاء' : 'إظهار';
+  event.currentTarget.setAttribute('aria-label', shouldShow ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
 });
 
 document.getElementById('loginForm').addEventListener('submit', async (event) => {
@@ -247,16 +344,51 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
   const password = document.getElementById('passwordInput').value;
 
   try {
+    if (isRegisterMode) {
+      const registrationResponse = await fetch('/api/account/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, role: 'member' })
+      });
+      const registrationResult = await registrationResponse.json();
+      if (!registrationResponse.ok) {
+        const details = Array.isArray(registrationResult.errors)
+          ? ` ${registrationResult.errors.join(' ')}`
+          : '';
+        throw new Error(`${registrationResult.message || 'تعذر إنشاء الحساب.'}${details}`);
+      }
+
+      setAuthMode(false);
+      showAuthMessage('تم إنشاء الحساب بنجاح. يمكنك تسجيل الدخول الآن.', true);
+      return;
+    }
+
     const response = await fetch('/auth/login?useCookies=false', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
     });
-    if (!response.ok) throw new Error('تعذر تسجيل الدخول. تحقق من البريد الإلكتروني وكلمة المرور.');
+    if (!response.ok) {
+      throw new Error(response.status === 401
+        ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'
+        : response.status === 429
+          ? 'تم إيقاف المحاولات مؤقتاً. حاول مرة أخرى لاحقاً.'
+          : 'تعذر تسجيل الدخول. تحقق من اتصال خادم المصادقة.');
+    }
 
     const result = await response.json();
     if (!result.accessToken) throw new Error('لم يُرجع الخادم رمز دخول صالحًا.');
     accessToken = result.accessToken;
+
+    if (selectedRole === 'member') {
+      const memberResponse = await fetch('/api/member/me', {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      if (!memberResponse.ok) {
+        accessToken = null;
+        throw new Error('تم التحقق من الحساب، لكنه لا يملك صلاحية العضو.');
+      }
+    }
 
     if (selectedRole === 'admin') {
       const adminResponse = await fetch('/api/admin/me', {
@@ -269,29 +401,16 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
     }
 
     closeModal(loginModal);
-    showToast(selectedRole === 'admin' ? 'تم تسجيل دخول الإدارة بنجاح.' : 'تم تسجيل الدخول بنجاح.');
+    showToast(selectedRole === 'admin'
+      ? 'تم تسجيل دخول الإدارة بنجاح.'
+      : 'تم تسجيل دخول العضو بنجاح.');
   } catch (error) {
-    showToast(error instanceof Error ? error.message : 'حدث خطأ أثناء تسجيل الدخول.');
-  }
-});
-
-document.getElementById('signupToggle').addEventListener('click', async () => {
-  const form = document.getElementById('loginForm');
-  if (!form.reportValidity()) return;
-
-  try {
-    const response = await fetch('/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email: document.getElementById('emailInput').value.trim(),
-        password: document.getElementById('passwordInput').value
-      })
-    });
-    if (!response.ok) throw new Error('تعذر إنشاء الحساب. قد يكون البريد مستخدمًا أو كلمة المرور لا تحقق الشروط.');
-    showToast('تم إنشاء الحساب. يمكنك تسجيل الدخول الآن.');
-  } catch (error) {
-    showToast(error instanceof Error ? error.message : 'حدث خطأ أثناء إنشاء الحساب.');
+    accessToken = null;
+    showAuthMessage(error instanceof TypeError
+      ? 'تعذر الاتصال بخادم تسجيل الدخول. تأكد من تشغيل الخادم ونشر مسارات المصادقة.'
+      : error instanceof Error
+        ? error.message
+        : 'حدث خطأ أثناء تسجيل الدخول.');
   }
 });
 
