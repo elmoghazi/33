@@ -127,6 +127,13 @@ body { font-size: 16px; }
 .auth-admin-note{margin:14px 0 0;text-align:center;color:#9a9e93;font-size:10px}
 .auth-modal [hidden]{display:none!important}
 @media(max-width:480px){.auth-modal.modal{padding:30px 23px 24px;border-radius:15px}.auth-heading h2{font-size:22px}.auth-brand{margin-bottom:20px}}
+.listing-modal.modal{max-height:90vh;overflow-y:auto}
+.listing-form label{display:block;margin:10px 0 4px;font-weight:700;color:#485a49}
+.listing-form input,.listing-form select,.listing-form textarea{display:block;width:100%;padding:10px;border:1px solid #d7dcd0;border-radius:7px;background:#fff;color:#193b32;font:inherit}
+.listing-form textarea{resize:vertical}
+.listing-form .listing-consent{display:flex;align-items:flex-start;gap:8px;font-weight:400}
+.listing-form .listing-consent input{width:auto;margin-top:7px}
+.listing-status{color:#8b573b;font-size:12px;margin:12px 0}
 
 /* === User status bar & Users/Roles Admin Modal === */
 .user-bar{display:flex;align-items:center;gap:8px;background:#eef2e6;border:1px solid #d7dfca;border-radius:999px;padding:4px 10px 4px 6px;font-size:12px;color:#193b32}
@@ -192,7 +199,7 @@ body { font-size: 16px; }
         <button class="user-bar-btn logout" id="headerLogoutBtn" type="button">خروج</button>
       </div>
 
-      <button class="button button-primary header-join" data-open-login><span>+</span> أضف إعلانك</button>
+      <button class="button button-primary header-join" id="openListingBtn" type="button"><span>+</span> أضف إعلانك</button>
       <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -233,6 +240,7 @@ body { font-size: 16px; }
       <div class="page-wrap">
         <div class="section-heading listings-heading"><div><div class="eyebrow eyebrow-dark"><span></span> اختيارات من منطقتنا</div><h2>سوق <em>العقارات</em></h2><p class="section-intro">عقارات معروضة من أهل المنطقة — تواصل مباشرة مع المالك.</p></div><a class="text-link" href="#properties">كل العقارات <span>←</span></a></div>
         <div class="listing-tools"><div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="propertySearch" type="search" placeholder="ابحث عن عقار أو منطقة..." aria-label="ابحث عن عقار أو منطقة"><kbd>⌕</kbd></div><div class="listing-filter"><button class="filter-chip selected" data-filter="all">الكل</button><button class="filter-chip" data-filter="sale">للبيع</button><button class="filter-chip" data-filter="land">أراضٍ</button><button class="filter-chip" data-filter="home">منازل</button></div></div>
+        <p class="listing-status" id="listingLoadStatus" role="status" aria-live="polite"></p>
         <div class="property-grid" id="propertyGrid">
           <article class="property-card" data-type="home sale" data-search="منزل ساحل سليم شارع الجمهورية منزل للبيع"><div class="property-image image-home"><span class="listing-tag">للبيع</span><button class="save-button" aria-label="أضف للمفضلة">♡</button><span class="image-label">ساحل سليم · شارع الجمهورية</span></div><div class="property-info"><div class="property-title-row"><h3>منزل عائلي بتشطيب مميز</h3><span class="property-size">١٨٠ م²</span></div><p>٤ غرف <i>•</i> طابقان <i>•</i> تشطيب كامل</p><div class="property-footer"><strong>٢,٨٥٠,٠٠٠ <small>ج.م</small></strong><a href="#" class="contact-link" data-open-login>تواصل مع المعلن <span>↗</span></a></div></div></article>
           <article class="property-card" data-type="land sale" data-search="أرض زراعية الشامية ساحل سليم"><div class="property-image image-land"><span class="listing-tag">للبيع</span><button class="save-button" aria-label="أضف للمفضلة">♡</button><span class="image-label">قرية الشامية · ساحل سليم</span></div><div class="property-info"><div class="property-title-row"><h3>قطعة أرض زراعية على الطريق</h3><span class="property-size">١ فدان</span></div><p>طريق ممهد <i>•</i> مصدر مياه قريب</p><div class="property-footer"><strong>١,٤٠٠,٠٠٠ <small>ج.م</small></strong><a href="#" class="contact-link" data-open-login>تواصل مع المعلن <span>↗</span></a></div></div></article>
@@ -267,6 +275,33 @@ body { font-size: 16px; }
 
   <!-- نافذة اقتراح قسم -->
   <div class="modal-backdrop" id="categoryModal" aria-hidden="true"><section class="modal category-modal" role="dialog" aria-modal="true" aria-labelledby="categoryTitle"><button class="modal-close" data-close-modal aria-label="إغلاق">×</button><div class="modal-brand">＋</div><span class="modal-kicker">أفكاركم تصنع منصتنا</span><h2 id="categoryTitle">اقترح <em>قسماً جديداً</em></h2><p class="modal-description">إيه القسم اللي تحب تشوفه على سوق ساحل سليم؟</p><form id="categoryForm"><label for="categoryName">اسم القسم</label><input id="categoryName" type="text" placeholder="مثال: دليل الحرف والخدمات" maxlength="35" required><label for="categoryDescription">وصف مختصر</label><textarea id="categoryDescription" placeholder="احكيلنا القسم ده هيقدم إيه لأهل المركز" maxlength="100" rows="3"></textarea><button class="button button-green modal-submit" type="submit">إضافة القسم <b>←</b></button></form><p class="modal-disclaimer">سيظهر الاقتراح على جهازك كتجربة أولية.</p></section></div>
+
+  <div class="modal-backdrop" id="listingModal" aria-hidden="true">
+    <section class="modal listing-modal" role="dialog" aria-modal="true" aria-labelledby="listingTitle">
+      <button class="modal-close" data-close-modal aria-label="إغلاق">×</button>
+      <h2 id="listingTitle">أضف <em>إعلان عقار</em></h2>
+      <p class="modal-description">سيظهر الإعلان ورقم التواصل للزوار في قسم العقارات.</p>
+      <form id="listingForm" class="listing-form">
+        <label for="listingName">عنوان الإعلان</label>
+        <input id="listingName" minlength="3" maxlength="100" required>
+        <label for="listingLocation">المنطقة</label>
+        <input id="listingLocation" minlength="2" maxlength="100" required>
+        <label for="listingPropertyType">نوع العقار</label>
+        <select id="listingPropertyType" required><option value="">اختر النوع</option><option value="home">منزل</option><option value="land">أرض</option><option value="flat">شقة</option><option value="shop">محل</option></select>
+        <label for="listingType">نوع الإعلان</label>
+        <select id="listingType" required><option value="">اختر النوع</option><option value="sale">للبيع</option><option value="rent">للإيجار</option></select>
+        <label for="listingPrice">السعر بالجنيه المصري (شهرياً للإيجار)</label>
+        <input id="listingPrice" type="number" min="0.01" max="9999999999.99" step="0.01" required>
+        <label for="listingDescription">وصف العقار</label>
+        <textarea id="listingDescription" minlength="3" maxlength="1000" rows="3" required></textarea>
+        <label for="listingPhone">رقم التواصل (أرقام إنجليزية ويمكن البدء بـ +)</label>
+        <input id="listingPhone" type="tel" pattern="\+?[0-9]{7,15}" required>
+        <label class="listing-consent"><input id="listingConsent" type="checkbox" required> أوافق على إظهار رقم التواصل والتفاصيل للزوار.</label>
+        <button class="button button-green modal-submit" id="listingSubmit" type="submit">نشر الإعلان</button>
+      </form>
+      <p class="auth-feedback" id="listingMessage" role="status" aria-live="polite"></p>
+    </section>
+  </div>
 
   <!-- نافذة إدارة المستخدمين والأدوار (تُفتح بعد تسجيل الدخول) -->
   <div class="modal-backdrop" id="adminModal" aria-hidden="true">
@@ -321,6 +356,7 @@ body { font-size: 16px; }
 const loginModal = document.getElementById('loginModal');
 const categoryModal = document.getElementById('categoryModal');
 const adminModal = document.getElementById('adminModal');
+const listingModal = document.getElementById('listingModal');
 const toast = document.getElementById('toast');
 
 // تفعيل persistSession و autoRefreshToken للحفاظ على الجلسة بعد التحديث
@@ -334,6 +370,7 @@ const authClient = window.supabase
 
 let toastTimer;
 let cachedRoles = [];
+let pendingListing = false;
 
 function escapeHtml(str) {
   return String(str ?? '').replace(/[&<>"']/g, m => ({
@@ -360,6 +397,7 @@ function closeModal(modal) {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  if (modal === loginModal) pendingListing = false;
 }
 
 document.querySelectorAll('[data-open-login]').forEach((button) => {
@@ -373,7 +411,7 @@ document.querySelectorAll('[data-close-modal]').forEach((button) => {
   button.addEventListener('click', () => closeModal(button.closest('.modal-backdrop')));
 });
 
-[loginModal, categoryModal, adminModal].forEach((modal) => {
+[loginModal, categoryModal, adminModal, listingModal].forEach((modal) => {
   modal.addEventListener('click', (event) => {
     if (event.target === modal) closeModal(modal);
   });
@@ -384,6 +422,7 @@ document.addEventListener('keydown', (event) => {
     closeModal(loginModal);
     closeModal(categoryModal);
     closeModal(adminModal);
+    closeModal(listingModal);
   }
 });
 
@@ -750,7 +789,9 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
         : 'تم التحقق من الحساب، لكنه لا يملك صلاحية العضو.');
     }
 
+    const openPendingListing = pendingListing;
     closeModal(loginModal);
+    if (openPendingListing) openModal(listingModal);
     showToast(role === 'admin'
       ? 'تم تسجيل دخول الإدارة بنجاح.'
       : 'تم تسجيل دخول العضو بنجاح.');
@@ -808,12 +849,12 @@ categoryForm.addEventListener('submit', (event) => {
   showToast('تم حفظ اقتراحك على هذا الجهاز.');
 });
 
-document.querySelectorAll('.save-button').forEach((button) => {
-  button.addEventListener('click', () => {
-    button.classList.toggle('saved');
-    button.textContent = button.classList.contains('saved') ? '♥' : '♡';
-    showToast(button.classList.contains('saved') ? 'أُضيف العقار إلى المفضلة.' : 'أُزيل العقار من المفضلة.');
-  });
+document.getElementById('propertyGrid').addEventListener('click', (event) => {
+  const button = event.target.closest('.save-button');
+  if (!button) return;
+  button.classList.toggle('saved');
+  button.textContent = button.classList.contains('saved') ? '♥' : '♡';
+  showToast(button.classList.contains('saved') ? 'أُضيف العقار إلى المفضلة.' : 'أُزيل العقار من المفضلة.');
 });
 
 let activeFilter = 'all';
@@ -839,6 +880,123 @@ document.querySelectorAll('.filter-chip').forEach((chip) => {
     filterProperties();
   });
 });
+
+function showListingMessage(message) {
+  const element = document.getElementById('listingMessage');
+  element.textContent = message;
+  element.classList.toggle('visible', Boolean(message));
+}
+
+let listingLoadVersion = 0;
+async function loadPropertyListings() {
+  const version = ++listingLoadVersion;
+  const status = document.getElementById('listingLoadStatus');
+  if (!authClient) {
+    status.textContent = 'تعذر تحميل الإعلانات. تحقق من اتصال الإنترنت وأعد تحميل الصفحة.';
+    return;
+  }
+  status.textContent = 'جاري تحميل الإعلانات...';
+  try {
+    const { data, error } = await authClient.from('property_listings')
+      .select('id,title,location,property_type,listing_type,price,description,phone,created_at')
+      .order('created_at', { ascending: false });
+    if (version !== listingLoadVersion) return;
+    if (error) throw error;
+    const grid = document.getElementById('propertyGrid');
+    grid.querySelectorAll('[data-published-listing]').forEach((card) => card.remove());
+    const cards = document.createDocumentFragment();
+    data.forEach((listing) => {
+      const card = document.createElement('article');
+      card.className = 'property-card';
+      card.dataset.publishedListing = 'true';
+      card.dataset.type = `${listing.property_type} ${listing.listing_type}`;
+      card.dataset.search = `${listing.title} ${listing.location} ${listing.description}`;
+      const image = listing.property_type === 'land' ? 'image-land' : listing.property_type === 'flat' ? 'image-flat' : 'image-home';
+      const phone = /^\+?[0-9]{7,15}$/.test(listing.phone) ? listing.phone : '';
+      card.innerHTML = `<div class="property-image ${image}"><span class="listing-tag">${listing.listing_type === 'sale' ? 'للبيع' : 'للإيجار'}</span><button class="save-button" aria-label="أضف للمفضلة">♡</button><span class="image-label">${escapeHtml(listing.location)}</span></div><div class="property-info"><div class="property-title-row"><h3>${escapeHtml(listing.title)}</h3></div><p>${escapeHtml(listing.description)}</p><div class="property-footer"><strong>${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} <small>ج.م${listing.listing_type === 'rent' ? ' / شهر' : ''}</small></strong>${phone ? `<a class="contact-link" href="tel:${phone}">اتصل: ${escapeHtml(phone)}</a>` : '<span>رقم التواصل غير صالح</span>'}</div></div>`;
+      cards.appendChild(card);
+    });
+    grid.prepend(cards);
+    status.textContent = '';
+    filterProperties();
+  } catch (error) {
+    if (version !== listingLoadVersion) return;
+    console.error('Failed to load property listings:', error);
+    status.textContent = 'تعذر تحميل الإعلانات المنشورة. حاول تحديث الصفحة أو تحقق من إعدادات قاعدة البيانات.';
+  }
+}
+
+document.getElementById('openListingBtn').addEventListener('click', async () => {
+  if (!authClient) {
+    showToast('تعذر تحميل خدمة المصادقة. أعد تحميل الصفحة.');
+    return;
+  }
+  try {
+    const { data, error } = await authClient.auth.getSession();
+    if (error) throw error;
+    if (data.session?.user) {
+      showListingMessage('');
+      openModal(listingModal);
+    } else {
+      pendingListing = true;
+      openModal(loginModal);
+      showAuthMessage('سجّل الدخول أولاً لإضافة إعلان.');
+    }
+  } catch (error) {
+    console.error('Failed to check authentication:', error);
+    showToast('تعذر التحقق من تسجيل الدخول. حاول مرة أخرى.');
+  }
+});
+
+document.getElementById('listingForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = document.getElementById('listingSubmit');
+  const listing = {
+    title: document.getElementById('listingName').value.trim(),
+    location: document.getElementById('listingLocation').value.trim(),
+    property_type: document.getElementById('listingPropertyType').value,
+    listing_type: document.getElementById('listingType').value,
+    price: Number(document.getElementById('listingPrice').value),
+    description: document.getElementById('listingDescription').value.trim(),
+    phone: document.getElementById('listingPhone').value.trim()
+  };
+  if (listing.title.length < 3 || listing.location.length < 2 || listing.description.length < 3 ||
+      !Number.isFinite(listing.price) || listing.price <= 0 || !/^\+?[0-9]{7,15}$/.test(listing.phone)) {
+    showListingMessage('تحقق من عنوان الإعلان والمنطقة والوصف والسعر ورقم التواصل.');
+    return;
+  }
+  if (!authClient) {
+    showListingMessage('تعذر الاتصال بخدمة المصادقة. أعد تحميل الصفحة.');
+    return;
+  }
+  submit.disabled = true;
+  showListingMessage('');
+  try {
+    const { data, error: sessionError } = await authClient.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!data.session?.user) {
+      showListingMessage('انتهت جلسة الدخول. سجّل الدخول ثم حاول نشر الإعلان مجدداً.');
+      return;
+    }
+    const { error } = await authClient.from('property_listings').insert(listing);
+    if (error) throw error;
+    form.reset();
+    closeModal(listingModal);
+    searchInput.value = '';
+    document.querySelector('.filter-chip[data-filter="all"]').click();
+    showToast('تم نشر إعلانك بنجاح.');
+    await loadPropertyListings();
+    document.getElementById('properties').scrollIntoView();
+  } catch (error) {
+    console.error('Failed to publish property listing:', error);
+    showListingMessage('تعذر نشر الإعلان. تحقق من الاتصال وإعدادات قاعدة البيانات ثم حاول مجدداً.');
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+loadPropertyListings();
 
 document.querySelectorAll('.main-nav a').forEach((link) => {
   link.addEventListener('click', () => {
