@@ -139,7 +139,24 @@ body { font-size: 16px; }
 .admin-listings-list{display:grid;gap:8px}
 .admin-listing-item{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid #e0e4d8;border-radius:8px;background:#fff}
 .admin-listing-item strong{display:block;font-size:13px}.admin-listing-item small{display:block;color:#7d867d;margin-top:3px}
-.admin-listing-actions{display:flex;gap:6px}.admin-listing-actions .approve{background:#166534;color:#fff}.admin-listing-actions .reject{background:#dc2626;color:#fff}
+.admin-listing-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-listing-actions .approve{background:#166534;color:#fff}.admin-listing-actions .reject{background:#dc2626;color:#fff}
+.property-card[data-listing-id],.rental-card[data-published-rental],.news-card[data-article-id]{cursor:pointer}
+.property-card .property-image.has-media{position:relative;height:104px;min-height:104px;overflow:hidden}
+.property-card .property-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rental-card .rental-media{width:104px;height:84px;flex:0 0 104px;object-fit:cover;border-radius:8px}
+.listing-detail-modal.modal,.article-detail-modal.modal{width:min(860px,100%);max-height:90vh;overflow:auto;padding:24px;border-radius:14px;background:#fffefa}
+.listing-detail-main{width:100%;height:min(55vh,420px);object-fit:contain;background:#1d302d;border-radius:8px}
+.listing-gallery-thumbnails{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+.listing-gallery-thumbnails button{border:2px solid transparent;padding:0;background:#fff;border-radius:6px;flex:0 0 72px;height:58px;overflow:hidden}
+.listing-gallery-thumbnails button.active{border-color:#6b8655}
+.listing-gallery-thumbnails img,.listing-gallery-thumbnails video{width:100%;height:100%;object-fit:cover}
+.listing-detail-info{display:grid;gap:8px;margin-top:14px}.listing-detail-info h2{margin:0;color:#214c3d}
+.article-admin-box{background:#f4f5ee;border:1px solid #e3e6d9;border-radius:10px;padding:14px;margin-bottom:18px}
+.article-admin-box input,.article-admin-box textarea{width:100%;padding:9px 11px;border:1px solid #d7dcd0;border-radius:7px;margin:4px 0 8px;font:inherit}
+.article-admin-list{display:grid;gap:8px;margin-top:12px}
+.article-admin-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:10px;border:1px solid #e0e4d8;border-radius:8px}
+.article-content{white-space:pre-wrap;line-height:2;color:#485a49}
+@media(max-width:600px){.admin-listing-item{grid-template-columns:1fr}.listing-detail-modal.modal,.article-detail-modal.modal{padding:18px}.listing-detail-main{height:38vh}}
 
 /* === User status bar & Users/Roles Admin Modal === */
 .user-bar{display:flex;align-items:center;gap:8px;background:#eef2e6;border:1px solid #d7dfca;border-radius:999px;padding:4px 10px 4px 6px;font-size:12px;color:#193b32}
@@ -201,7 +218,8 @@ body { font-size: 16px; }
       <div class="user-bar hidden" id="headerUserBar">
         <span class="user-bar-email" id="headerUserEmail"></span>
         <span class="user-bar-role" id="headerUserRole">عضو</span>
-        <button class="user-bar-btn" id="openAdminPanelBtn" type="button">المستخدمون والأدوار</button>
+        <button class="user-bar-btn" id="openMyListingsBtn" type="button">إعلاناتي</button>
+        <button class="user-bar-btn hidden" id="openAdminPanelBtn" type="button">لوحة الإدارة</button>
         <button class="user-bar-btn logout" id="headerLogoutBtn" type="button">خروج</button>
       </div>
 
@@ -248,10 +266,6 @@ body { font-size: 16px; }
         <div class="listing-tools"><div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="propertySearch" type="search" placeholder="ابحث عن عقار أو منطقة..." aria-label="ابحث عن عقار أو منطقة"><kbd>⌕</kbd></div><div class="listing-filter"><button class="filter-chip selected" data-filter="all">الكل</button><button class="filter-chip" data-filter="sale">للبيع</button><button class="filter-chip" data-filter="land">أراضٍ</button><button class="filter-chip" data-filter="home">منازل</button></div></div>
         <p class="listing-status" id="listingLoadStatus" role="status" aria-live="polite"></p>
         <div class="property-grid" id="propertyGrid">
-          <article class="property-card" data-type="home sale" data-search="منزل ساحل سليم شارع الجمهورية منزل للبيع"><div class="property-image image-home"><span class="listing-tag">للبيع</span><button class="save-button" aria-label="أضف للمفضلة">♡</button><span class="image-label">ساحل سليم · شارع الجمهورية</span></div><div class="property-info"><div class="property-title-row"><h3>منزل عائلي بتشطيب مميز</h3><span class="property-size">١٨٠ م²</span></div><p>٤ غرف <i>•</i> طابقان <i>•</i> تشطيب كامل</p><div class="property-footer"><strong>٢,٨٥٠,٠٠٠ <small>ج.م</small></strong><a href="#" class="contact-link" data-open-login>تواصل مع المعلن <span>↗</span></a></div></div></article>
-          <article class="property-card" data-type="land sale" data-search="أرض زراعية الشامية ساحل سليم"><div class="property-image image-land"><span class="listing-tag">للبيع</span><button class="save-button" aria-label="أضف للمفضلة">♡</button><span class="image-label">قرية الشامية · ساحل سليم</span></div><div class="property-info"><div class="property-title-row"><h3>قطعة أرض زراعية على الطريق</h3><span class="property-size">١ فدان</span></div><p>طريق ممهد <i>•</i> مصدر مياه قريب</p><div class="property-footer"><strong>١,٤٠٠,٠٠٠ <small>ج.م</small></strong><a href="#" class="contact-link" data-open-login>تواصل مع المعلن <span>↗</span></a></div></div></article>
-          <article class="property-card" data-type="home sale" data-search="شقة للبيع ساحل سليم مساكن الشباب"><div class="property-image image-flat"><span class="listing-tag">للبيع</span><button class="save-button" aria-label="أضف للمفضلة">♡</button><span class="image-label">مساكن الشباب · ساحل سليم</span></div><div class="property-info"><div class="property-title-row"><h3>شقة واسعة بإطلالة مفتوحة</h3><span class="property-size">١٢٠ م²</span></div><p>٣ غرف <i>•</i> طابق ثالث <i>•</i> عدادات كاملة</p><div class="property-footer"><strong>٩٥٠,٠٠٠ <small>ج.م</small></strong><a href="#" class="contact-link" data-open-login>تواصل مع المعلن <span>↗</span></a></div></div></article>
-        </div>
         <div class="empty-state" id="emptyProperties" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>
       </div>
     </section>
@@ -304,11 +318,38 @@ body { font-size: 16px; }
         <input id="listingPhone" type="tel" pattern="\+?[0-9]{7,15}" required>
         <label for="listingMedia">صور أو مقاطع قصيرة</label>
         <input id="listingMedia" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple>
-        <p class="listing-media-hint">حتى 8 ملفات: الصور حتى 10 ميجابايت، والفيديو حتى 50 ميجابايت ومدة لا تتجاوز 60 ثانية.</p>
+        <p class="listing-media-hint" id="listingMediaHint">حتى 8 ملفات: الصور حتى 10 ميجابايت، والفيديو حتى 50 ميجابايت ومدة لا تتجاوز 60 ثانية.</p>
         <label class="listing-consent"><input id="listingConsent" type="checkbox" required> أوافق على إظهار رقم التواصل والتفاصيل والوسائط للزوار بعد الاعتماد.</label>
         <button class="button button-green modal-submit" id="listingSubmit" type="submit">إرسال للإدارة للمراجعة</button>
       </form>
       <p class="auth-feedback" id="listingMessage" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="listingDetailModal" aria-hidden="true">
+    <section class="modal listing-detail-modal" role="dialog" aria-modal="true" aria-labelledby="listingDetailTitle">
+      <button class="modal-close" data-close-modal aria-label="إغلاق">×</button>
+      <div id="listingDetailGallery"></div>
+      <div class="listing-detail-info" id="listingDetailInfo"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="articleDetailModal" aria-hidden="true">
+    <article class="modal article-detail-modal" role="dialog" aria-modal="true" aria-labelledby="articleDetailTitle">
+      <button class="modal-close" data-close-modal aria-label="إغلاق">×</button>
+      <span class="news-category" id="articleDetailCategory"></span>
+      <h2 id="articleDetailTitle"></h2>
+      <p id="articleDetailExcerpt"></p>
+      <div class="article-content" id="articleDetailContent"></div>
+    </article>
+  </div>
+
+  <div class="modal-backdrop" id="myListingsModal" aria-hidden="true">
+    <section class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="myListingsTitle">
+      <button class="modal-close" data-close-modal aria-label="إغلاق">×</button>
+      <h2 id="myListingsTitle">إعلاناتي قيد المراجعة</h2>
+      <p>يمكنك تعديل إعلانك أو حذفه قبل اعتماده.</p>
+      <div class="admin-listings-list" id="myListingsList"></div>
     </section>
   </div>
 
@@ -320,16 +361,29 @@ body { font-size: 16px; }
         <div>
           <h2 id="adminModalTitle">إدارة المستخدمين والأدوار</h2>
         </div>
-        <button class="admin-btn refresh" type="button" onclick="loadAdminUsersData(); loadPendingListings();">تحديث البيانات</button>
+        <button class="admin-btn refresh" type="button" onclick="loadAdminUsersData(); loadAdminListings(); loadAdminArticles();">تحديث البيانات</button>
       </div>
 
       <div class="admin-alert" id="adminAlert"></div>
 
       <div class="admin-listings-box">
-        <h3>الإعلانات بانتظار الاعتماد</h3>
+        <h3>إدارة الإعلانات</h3>
         <div class="admin-listings-list" id="pendingListingsList">
           <p>جاري تحميل الإعلانات...</p>
         </div>
+      </div>
+
+      <div class="article-admin-box">
+        <h3>نشر وإدارة المقالات</h3>
+        <form id="articleForm">
+          <input id="articleTitle" minlength="3" maxlength="160" placeholder="عنوان المقال" required>
+          <input id="articleCategory" minlength="2" maxlength="60" placeholder="التصنيف" required>
+          <input id="articleExcerpt" minlength="3" maxlength="300" placeholder="ملخص المقال" required>
+          <textarea id="articleContent" minlength="3" maxlength="10000" rows="6" placeholder="محتوى المقال" required></textarea>
+          <button class="admin-btn refresh" id="articleSubmit" type="submit">نشر المقال</button>
+          <button class="admin-btn" id="articleCancelEdit" type="button" hidden>إلغاء التعديل</button>
+        </form>
+        <div class="article-admin-list" id="articleAdminList"><p>جاري تحميل المقالات...</p></div>
       </div>
 
       <div class="admin-add-box">
@@ -373,6 +427,9 @@ const loginModal = document.getElementById('loginModal');
 const categoryModal = document.getElementById('categoryModal');
 const adminModal = document.getElementById('adminModal');
 const listingModal = document.getElementById('listingModal');
+const listingDetailModal = document.getElementById('listingDetailModal');
+const articleDetailModal = document.getElementById('articleDetailModal');
+const myListingsModal = document.getElementById('myListingsModal');
 const toast = document.getElementById('toast');
 
 // تفعيل persistSession و autoRefreshToken للحفاظ على الجلسة بعد التحديث
@@ -414,6 +471,7 @@ function closeModal(modal) {
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   if (modal === loginModal) pendingListing = false;
+  if (modal === listingModal) editingListing = null;
 }
 
 document.querySelectorAll('[data-open-login]').forEach((button) => {
@@ -427,7 +485,7 @@ document.querySelectorAll('[data-close-modal]').forEach((button) => {
   button.addEventListener('click', () => closeModal(button.closest('.modal-backdrop')));
 });
 
-[loginModal, categoryModal, adminModal, listingModal].forEach((modal) => {
+[loginModal, categoryModal, adminModal, listingModal, listingDetailModal, articleDetailModal, myListingsModal].forEach((modal) => {
   modal.addEventListener('click', (event) => {
     if (event.target === modal) closeModal(modal);
   });
@@ -439,6 +497,9 @@ document.addEventListener('keydown', (event) => {
     closeModal(categoryModal);
     closeModal(adminModal);
     closeModal(listingModal);
+    closeModal(listingDetailModal);
+    closeModal(articleDetailModal);
+    closeModal(myListingsModal);
   }
 });
 
@@ -447,6 +508,7 @@ const headerLoginBtn = document.getElementById('headerLoginBtn');
 const headerUserBar = document.getElementById('headerUserBar');
 const headerUserEmail = document.getElementById('headerUserEmail');
 const headerUserRole = document.getElementById('headerUserRole');
+const openMyListingsBtn = document.getElementById('openMyListingsBtn');
 const openAdminPanelBtn = document.getElementById('openAdminPanelBtn');
 const headerLogoutBtn = document.getElementById('headerLogoutBtn');
 
@@ -457,17 +519,30 @@ function updateHeaderForSession(session) {
     headerUserEmail.textContent = session.user.email || 'حسابي';
     const isAdmin = session.user.app_metadata?.app_role === 'admin';
     headerUserRole.textContent = isAdmin ? 'إدارة' : 'عضو';
+    openAdminPanelBtn.classList.toggle('hidden', !isAdmin);
   } else {
     headerLoginBtn.classList.remove('hidden');
     headerUserBar.classList.add('hidden');
     headerUserEmail.textContent = '';
+    openAdminPanelBtn.classList.add('hidden');
   }
 }
 
-openAdminPanelBtn.addEventListener('click', () => {
+openMyListingsBtn.addEventListener('click', () => {
+  openModal(myListingsModal);
+  loadMyListings();
+});
+
+openAdminPanelBtn.addEventListener('click', async () => {
+  const { data: { session } } = await authClient.auth.getSession();
+  if (session?.user?.app_metadata?.app_role !== 'admin') {
+    showToast('تحتاج إلى صلاحية الإدارة.');
+    return;
+  }
   openModal(adminModal);
   loadAdminUsersData();
-  loadPendingListings();
+  loadAdminListings();
+  loadAdminArticles();
 });
 
 headerLogoutBtn.addEventListener('click', async () => {
@@ -483,33 +558,63 @@ if (authClient) {
 }
 
 // === الاعتماد وإدارة العقارات والمستخدمين ===
-async function loadPendingListings() {
+const knownListings = new Map();
+
+function listingStatusLabel(status) {
+  return status === 'approved' ? 'منشور' : status === 'rejected' ? 'مرفوض' : 'بانتظار الاعتماد';
+}
+
+async function loadAdminListings() {
   const container = document.getElementById('pendingListingsList');
-  if (!authClient) {
-    container.innerHTML = '<p>تعذر الاتصال بـ Supabase.</p>';
+  const { data: { session } } = await authClient.auth.getSession();
+  if (session?.user?.app_metadata?.app_role !== 'admin') {
+    container.textContent = 'لا تملك صلاحية عرض هذه الإعلانات.';
     return;
   }
   const { data, error } = await authClient.from('property_listings')
-    .select('id,title,location,property_type,listing_type,price,description,phone,created_at,moderation_status')
-    .eq('moderation_status', 'pending')
-    .order('created_at', { ascending: true });
+    .select('id,owner_id,title,location,property_type,listing_type,price,description,phone,media_urls,created_at,moderation_status')
+    .order('created_at', { ascending: false });
   if (error) {
-    container.innerHTML = `<p>تعذر تحميل الإعلانات المعلقة: ${escapeHtml(error.message)}</p>`;
+    container.textContent = 'تعذر تحميل الإعلانات: ' + error.message;
     return;
   }
   if (!data?.length) {
-    container.innerHTML = '<p>لا توجد إعلانات بانتظار الاعتماد.</p>';
+    container.textContent = 'لا توجد إعلانات.';
     return;
   }
+  data.forEach(listing => knownListings.set(listing.id, listing));
   container.innerHTML = data.map(listing => `
     <article class="admin-listing-item">
-      <div><strong>${escapeHtml(listing.title)}</strong><small>${escapeHtml(listing.location)} · ${listing.listing_type === 'sale' ? 'للبيع' : 'للإيجار'} · ${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} ج.م</small><small>${escapeHtml(listing.description)}</small><small>التواصل: ${escapeHtml(listing.phone)}</small></div>
-      <div class="admin-listing-actions"><button class="admin-btn approve" type="button" data-approve-listing="${listing.id}">اعتماد</button><button class="admin-btn reject" type="button" data-reject-listing="${listing.id}">رفض</button></div>
+      <div><strong>${escapeHtml(listing.title)}</strong><small>${escapeHtml(listing.location)} · ${listing.listing_type === 'sale' ? 'للبيع' : 'للإيجار'} · ${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} ج.م · ${listingStatusLabel(listing.moderation_status)}</small><small>${escapeHtml(listing.description)}</small><small>التواصل: ${escapeHtml(listing.phone)}</small></div>
+      <div class="admin-listing-actions"><button class="admin-btn" type="button" data-edit-listing="${listing.id}">تعديل</button>${listing.moderation_status === 'approved' ? `<button class="admin-btn reject" type="button" data-set-listing-status="rejected" data-listing-id="${listing.id}">إلغاء النشر</button>` : `<button class="admin-btn approve" type="button" data-set-listing-status="approved" data-listing-id="${listing.id}">اعتماد ونشر</button>`}<button class="admin-btn del" type="button" data-delete-listing="${listing.id}">حذف</button></div>
     </article>`).join('');
 }
 
+async function loadMyListings() {
+  const container = document.getElementById('myListingsList');
+  const { data: { session } } = await authClient.auth.getSession();
+  if (!session?.user) {
+    container.textContent = 'سجّل الدخول لعرض إعلاناتك.';
+    return;
+  }
+  const { data, error } = await authClient.from('property_listings')
+    .select('id,owner_id,title,location,property_type,listing_type,price,description,phone,media_urls,moderation_status')
+    .eq('owner_id', session.user.id)
+    .eq('moderation_status', 'pending')
+    .order('created_at', { ascending: false });
+  if (error) {
+    container.textContent = 'تعذر تحميل إعلاناتك: ' + error.message;
+    return;
+  }
+  if (!data?.length) {
+    container.textContent = 'لا توجد إعلانات بانتظار الاعتماد.';
+    return;
+  }
+  data.forEach(listing => knownListings.set(listing.id, listing));
+  container.innerHTML = data.map(listing => `<article class="admin-listing-item"><div><strong>${escapeHtml(listing.title)}</strong><small>${escapeHtml(listing.location)} · بانتظار الاعتماد</small></div><div class="admin-listing-actions"><button class="admin-btn" type="button" data-edit-listing="${listing.id}">تعديل</button><button class="admin-btn del" type="button" data-delete-listing="${listing.id}">حذف</button></div></article>`).join('');
+}
+
 async function moderatePropertyListing(id, status) {
-  if (!authClient) return;
   const { data: { session } } = await authClient.auth.getSession();
   if (session?.user?.app_metadata?.app_role !== 'admin') {
     showAdminAlert('تحتاج إلى صلاحية الإدارة لاعتماد الإعلانات.');
@@ -518,23 +623,78 @@ async function moderatePropertyListing(id, status) {
   const update = {
     moderation_status: status,
     approved_at: status === 'approved' ? new Date().toISOString() : null,
-    approved_by: session.user.id
+    approved_by: status === 'approved' ? session.user.id : null
   };
   const { error } = await authClient.from('property_listings').update(update).eq('id', id);
   if (error) {
     showAdminAlert('تعذر تحديث حالة الإعلان: ' + error.message);
     return;
   }
-  showAdminAlert(status === 'approved' ? 'تم اعتماد الإعلان ونشره.' : 'تم رفض الإعلان.', 'success');
-  await loadPendingListings();
+  showAdminAlert(status === 'approved' ? 'تم اعتماد الإعلان ونشره.' : 'تم إلغاء نشر الإعلان.', 'success');
+  await loadAdminListings();
+  await loadPropertyListings();
+}
+
+async function getStorageObjectPath(value) {
+  if (typeof value !== 'string') return null;
+  if (!value.startsWith('http')) return value;
+  try {
+    const parts = new URL(value).pathname.split('/');
+    const bucketIndex = parts.indexOf('property-listings');
+    return bucketIndex < 0 ? null : parts.slice(bucketIndex + 1).map(decodeURIComponent).join('/');
+  } catch {
+    return null;
+  }
+}
+
+async function deletePropertyListing(id) {
+  const { data: { session } } = await authClient.auth.getSession();
+  const isAdmin = session?.user?.app_metadata?.app_role === 'admin';
+  const { data: listing, error: readError } = await authClient.from('property_listings')
+    .select('id,owner_id,title,media_urls,moderation_status').eq('id', id).single();
+  if (readError) {
+    showAdminAlert('تعذر العثور على الإعلان: ' + readError.message);
+    return;
+  }
+  if (!isAdmin && (listing.owner_id !== session?.user?.id || listing.moderation_status !== 'pending')) {
+    showAdminAlert('يمكنك حذف إعلاناتك المعلقة فقط.');
+    return;
+  }
+  if (!window.confirm(`هل تريد حذف الإعلان "${listing.title || 'العقار'}"؟ لا يمكن التراجع عن الحذف.`)) return;
+  const paths = (await Promise.all((listing.media_urls || []).map(getStorageObjectPath))).filter(Boolean);
+  if (paths.length) {
+    const { error: mediaError } = await authClient.storage.from('property-listings').remove(paths);
+    if (mediaError) {
+      showAdminAlert('تعذر حذف ملفات الإعلان: ' + mediaError.message);
+      return;
+    }
+  }
+  const { error } = await authClient.from('property_listings').delete().eq('id', id);
+  if (error) {
+    showAdminAlert('تعذر حذف الإعلان: ' + error.message);
+    return;
+  }
+  showAdminAlert('تم حذف الإعلان.', 'success');
+  await loadAdminListings();
+  await loadMyListings();
   await loadPropertyListings();
 }
 
 document.getElementById('pendingListingsList').addEventListener('click', (event) => {
-  const approveButton = event.target.closest('[data-approve-listing]');
-  const rejectButton = event.target.closest('[data-reject-listing]');
-  if (approveButton) moderatePropertyListing(approveButton.dataset.approveListing, 'approved');
-  if (rejectButton) moderatePropertyListing(rejectButton.dataset.rejectListing, 'rejected');
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.editListing) openListingEditor(knownListings.get(button.dataset.editListing));
+  if (button.dataset.deleteListing) deletePropertyListing(button.dataset.deleteListing);
+  if (button.dataset.listingId && button.dataset.setListingStatus) {
+    moderatePropertyListing(button.dataset.listingId, button.dataset.setListingStatus);
+  }
+});
+
+document.getElementById('myListingsList').addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.editListing) openListingEditor(knownListings.get(button.dataset.editListing));
+  if (button.dataset.deleteListing) deletePropertyListing(button.dataset.deleteListing);
 });
 
 function showAdminAlert(text, type = 'error') {
@@ -862,7 +1022,10 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
 
     const openPendingListing = pendingListing;
     closeModal(loginModal);
-    if (openPendingListing) openModal(listingModal);
+    if (openPendingListing) {
+      prepareNewListing();
+      openModal(listingModal);
+    }
     showToast(role === 'admin'
       ? 'تم تسجيل دخول الإدارة بنجاح.'
       : 'تم تسجيل دخول العضو بنجاح.');
@@ -876,6 +1039,160 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
     submitButton.disabled = false;
   }
 });
+
+let editingArticleId = null;
+
+async function loadAdminArticles() {
+  const container = document.getElementById('articleAdminList');
+  const { data: { session } } = await authClient.auth.getSession();
+  if (session?.user?.app_metadata?.app_role !== 'admin') {
+    container.textContent = 'لا تملك صلاحية إدارة المقالات.';
+    return;
+  }
+  const { data, error } = await authClient.from('articles')
+    .select('id,title,category,excerpt,content,is_published,updated_at')
+    .order('updated_at', { ascending: false });
+  if (error) {
+    container.textContent = 'تعذر تحميل المقالات: ' + error.message;
+    return;
+  }
+  container.innerHTML = data.length ? data.map(article => `<article class="article-admin-item"><span>${escapeHtml(article.title)} · ${article.is_published ? 'منشور' : 'مسودة'}</span><span class="admin-listing-actions"><button class="admin-btn" type="button" data-edit-article="${article.id}">تعديل</button><button class="admin-btn del" type="button" data-delete-article="${article.id}">حذف</button></span></article>`).join('') : '<p>لا توجد مقالات منشورة.</p>';
+}
+
+async function loadPublishedArticles() {
+  if (!authClient) {
+    console.error('Supabase client unavailable; published articles could not be loaded.');
+    return;
+  }
+  const { data, error } = await authClient.from('articles')
+    .select('id,title,category,excerpt,content,published_at')
+    .eq('is_published', true)
+    .order('published_at', { ascending: false });
+  if (error) {
+    console.error('Failed to load published articles:', error);
+    return;
+  }
+  const grid = document.querySelector('.news-grid');
+  grid.querySelectorAll('[data-article-id]').forEach(card => card.remove());
+  if (!data?.length) return;
+  data.forEach(article => {
+    const card = document.createElement('article');
+    card.className = 'news-card';
+    card.dataset.articleId = article.id;
+    const visual = document.createElement('div');
+    visual.className = 'news-visual news-visual-garden';
+    const category = document.createElement('span');
+    category.className = 'news-category';
+    category.textContent = article.category;
+    visual.appendChild(category);
+    const content = document.createElement('div');
+    content.className = 'news-content';
+    const date = document.createElement('span');
+    date.className = 'news-date';
+    date.textContent = new Date(article.published_at).toLocaleDateString('ar-EG');
+    const title = document.createElement('h3');
+    title.textContent = article.title;
+    const excerpt = document.createElement('p');
+    excerpt.textContent = article.excerpt;
+    const more = document.createElement('span');
+    more.className = 'read-more';
+    more.textContent = 'اقرأ المقال ←';
+    content.append(date, title, excerpt, more);
+    card.append(visual, content);
+    grid.prepend(card);
+  });
+}
+
+function resetArticleForm() {
+  editingArticleId = null;
+  document.getElementById('articleForm').reset();
+  document.getElementById('articleSubmit').textContent = 'نشر المقال';
+  document.getElementById('articleCancelEdit').hidden = true;
+}
+
+document.getElementById('articleForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const { data: { session } } = await authClient.auth.getSession();
+  if (session?.user?.app_metadata?.app_role !== 'admin') {
+    showAdminAlert('تحتاج إلى صلاحية الإدارة لنشر المقالات.');
+    return;
+  }
+  const article = {
+    title: document.getElementById('articleTitle').value.trim(),
+    category: document.getElementById('articleCategory').value.trim(),
+    excerpt: document.getElementById('articleExcerpt').value.trim(),
+    content: document.getElementById('articleContent').value.trim(),
+    is_published: true,
+    updated_at: new Date().toISOString()
+  };
+  const result = editingArticleId
+    ? await authClient.from('articles').update(article).eq('id', editingArticleId)
+    : await authClient.from('articles').insert({ ...article, created_by: session.user.id });
+  if (result.error) {
+    showAdminAlert('تعذر حفظ المقال: ' + result.error.message);
+    return;
+  }
+  resetArticleForm();
+  showAdminAlert('تم نشر المقال.', 'success');
+  await loadAdminArticles();
+  await loadPublishedArticles();
+});
+
+document.getElementById('articleCancelEdit').addEventListener('click', resetArticleForm);
+document.getElementById('articleAdminList').addEventListener('click', async event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const id = button.dataset.editArticle || button.dataset.deleteArticle;
+  if (!id) return;
+  const { data: { session } } = await authClient.auth.getSession();
+  if (session?.user?.app_metadata?.app_role !== 'admin') {
+    showAdminAlert('تحتاج إلى صلاحية الإدارة.');
+    return;
+  }
+  if (button.dataset.editArticle) {
+    const { data, error } = await authClient.from('articles').select('*').eq('id', id).single();
+    if (error) {
+      showAdminAlert('تعذر تحميل المقال للتعديل: ' + error.message);
+      return;
+    }
+    editingArticleId = id;
+    document.getElementById('articleTitle').value = data.title;
+    document.getElementById('articleCategory').value = data.category;
+    document.getElementById('articleExcerpt').value = data.excerpt;
+    document.getElementById('articleContent').value = data.content;
+    document.getElementById('articleSubmit').textContent = 'حفظ التعديلات ونشر المقال';
+    document.getElementById('articleCancelEdit').hidden = false;
+    document.getElementById('articleTitle').focus();
+    return;
+  }
+  if (!window.confirm('هل تريد حذف هذا المقال نهائياً؟')) return;
+  const { error } = await authClient.from('articles').delete().eq('id', id);
+  if (error) {
+    showAdminAlert('تعذر حذف المقال: ' + error.message);
+    return;
+  }
+  showAdminAlert('تم حذف المقال.', 'success');
+  await loadAdminArticles();
+  await loadPublishedArticles();
+});
+
+document.querySelector('.news-grid').addEventListener('click', async event => {
+  const card = event.target.closest('[data-article-id]');
+  if (!card) return;
+  const { data, error } = await authClient.from('articles')
+    .select('title,category,excerpt,content').eq('id', card.dataset.articleId).single();
+  if (error) {
+    showToast('تعذر فتح المقال. حاول مجدداً.');
+    return;
+  }
+  document.getElementById('articleDetailTitle').textContent = data.title;
+  document.getElementById('articleDetailCategory').textContent = data.category;
+  document.getElementById('articleDetailExcerpt').textContent = data.excerpt;
+  document.getElementById('articleDetailContent').textContent = data.content;
+  openModal(articleDetailModal);
+});
+
+loadPublishedArticles();
 
 // === الأقسام والمفضلة والبحث والقائمة ===
 document.getElementById('openCategory').addEventListener('click', () => openModal(categoryModal));
@@ -920,12 +1237,23 @@ categoryForm.addEventListener('submit', (event) => {
   showToast('تم حفظ اقتراحك على هذا الجهاز.');
 });
 
-document.getElementById('propertyGrid').addEventListener('click', (event) => {
+  document.getElementById('propertyGrid').addEventListener('click', (event) => {
   const button = event.target.closest('.save-button');
-  if (!button) return;
-  button.classList.toggle('saved');
-  button.textContent = button.classList.contains('saved') ? '♥' : '♡';
-  showToast(button.classList.contains('saved') ? 'أُضيف العقار إلى المفضلة.' : 'أُزيل العقار من المفضلة.');
+  if (button) {
+    button.classList.toggle('saved');
+    button.textContent = button.classList.contains('saved') ? '♥' : '♡';
+    showToast(button.classList.contains('saved') ? 'أُضيف العقار إلى المفضلة.' : 'أُزيل العقار من المفضلة.');
+    return;
+  }
+  if (event.target.closest('a')) return;
+  const card = event.target.closest('[data-listing-id]');
+  if (card) openListingDetail(card.dataset.listingId);
+});
+
+document.getElementById('rentalCards').addEventListener('click', (event) => {
+  if (event.target.closest('a')) return;
+  const card = event.target.closest('[data-listing-id]');
+  if (card) openListingDetail(card.dataset.listingId);
 });
 
 let activeFilter = 'all';
@@ -959,7 +1287,133 @@ function showListingMessage(message, isSuccess = false) {
   element.classList.toggle('success', isSuccess);
 }
 
+let editingListing = null;
 let listingLoadVersion = 0;
+
+function prepareNewListing() {
+  editingListing = null;
+  document.getElementById('listingForm').reset();
+  document.getElementById('listingMedia').disabled = false;
+  document.getElementById('listingMediaHint').textContent = 'حتى 8 ملفات: الصور حتى 10 ميجابايت، والفيديو حتى 50 ميجابايت ومدة لا تتجاوز 60 ثانية.';
+  document.getElementById('listingSubmit').textContent = 'إرسال للإدارة للمراجعة';
+  showListingMessage('');
+}
+
+async function openListingEditor(listing = null) {
+  if (!listing) return;
+  const { data: { session }, error } = await authClient.auth.getSession();
+  if (error) {
+    showToast('تعذر التحقق من تسجيل الدخول. حاول مرة أخرى.');
+    return;
+  }
+  const isAdmin = session?.user?.app_metadata?.app_role === 'admin';
+  if (!isAdmin && (listing.owner_id !== session?.user?.id || listing.moderation_status !== 'pending')) {
+    showToast('يمكن تعديل إعلاناتك المعلقة فقط.');
+    return;
+  }
+  editingListing = listing;
+  document.getElementById('listingName').value = listing.title;
+  document.getElementById('listingLocation').value = listing.location;
+  document.getElementById('listingPropertyType').value = listing.property_type;
+  document.getElementById('listingType').value = listing.listing_type;
+  document.getElementById('listingPrice').value = listing.price;
+  document.getElementById('listingDescription').value = listing.description;
+  document.getElementById('listingPhone').value = listing.phone;
+  document.getElementById('listingConsent').checked = true;
+  document.getElementById('listingMedia').value = '';
+  const mediaInput = document.getElementById('listingMedia');
+  mediaInput.disabled = false;
+  document.getElementById('listingMediaHint').textContent = 'الوسائط الحالية ستبقى، ويمكنك إضافة ملفات جديدة.';
+  document.getElementById('listingSubmit').textContent = 'حفظ التعديلات';
+  showListingMessage('');
+  openModal(listingModal);
+}
+
+async function resolveListingMedia(listing) {
+  const media = Array.isArray(listing.media_urls) ? listing.media_urls : [];
+  return (await Promise.all(media.map(async value => {
+    const path = await getStorageObjectPath(value);
+    if (!path) return null;
+    const { data, error } = await authClient.storage.from('property-listings').createSignedUrl(path, 86400);
+    if (error) {
+      console.error('Failed to sign listing media URL:', error);
+      return null;
+    }
+    return { path, url: data.signedUrl, isVideo: /\.(mp4|webm|mov)$/i.test(path) };
+  }))).filter(Boolean);
+}
+
+function renderListingGallery(listing, activeIndex = 0) {
+  const container = document.getElementById('listingDetailGallery');
+  const media = listing.mediaDisplayUrls || [];
+  container.replaceChildren();
+  if (!media.length) {
+    const empty = document.createElement('p');
+    empty.className = 'listing-detail-main';
+    empty.textContent = 'لا توجد صور أو مقاطع مرفقة بهذا الإعلان.';
+    container.appendChild(empty);
+    return;
+  }
+
+  const selected = media[activeIndex];
+  const main = selected.isVideo ? document.createElement('video') : document.createElement('img');
+  main.className = 'listing-detail-main';
+  main.src = selected.url;
+  if (selected.isVideo) {
+    main.controls = true;
+    main.playsInline = true;
+    main.preload = 'metadata';
+  } else {
+    main.alt = listing.title;
+  }
+  container.appendChild(main);
+
+  if (media.length > 1) {
+    const thumbnails = document.createElement('div');
+    thumbnails.className = 'listing-gallery-thumbnails';
+    media.forEach((item, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.classList.toggle('active', index === activeIndex);
+      button.setAttribute('aria-label', `عرض الوسيط ${index + 1}`);
+      const thumbnail = item.isVideo ? document.createElement('video') : document.createElement('img');
+      thumbnail.src = item.url;
+      if (item.isVideo) thumbnail.muted = true;
+      else thumbnail.alt = '';
+      button.appendChild(thumbnail);
+      button.addEventListener('click', () => renderListingGallery(listing, index));
+      thumbnails.appendChild(button);
+    });
+    container.appendChild(thumbnails);
+  }
+}
+
+function openListingDetail(id) {
+  const listing = knownListings.get(id);
+  if (!listing) return;
+  renderListingGallery(listing);
+  const info = document.getElementById('listingDetailInfo');
+  info.replaceChildren();
+  const title = document.createElement('h2');
+  title.id = 'listingDetailTitle';
+  title.textContent = listing.title;
+  const type = document.createElement('p');
+  type.textContent = `${listing.listing_type === 'rent' ? 'للإيجار' : 'للبيع'} · ${listing.location}`;
+  const price = document.createElement('strong');
+  price.textContent = `${new Intl.NumberFormat('ar-EG').format(listing.price)} ج.م${listing.listing_type === 'rent' ? ' / شهر' : ''}`;
+  const description = document.createElement('p');
+  description.textContent = listing.description;
+  info.append(title, type, price, description);
+  if (/^\+?[0-9]{7,15}$/.test(listing.phone)) {
+    const contact = document.createElement('a');
+    contact.className = 'contact-link';
+    contact.href = `tel:${listing.phone}`;
+    contact.textContent = `اتصل بالمعلن: ${listing.phone}`;
+    info.appendChild(contact);
+  }
+  openModal(listingDetailModal);
+}
+
 async function loadPropertyListings() {
   const version = ++listingLoadVersion;
   const status = document.getElementById('listingLoadStatus');
@@ -970,7 +1424,7 @@ async function loadPropertyListings() {
   status.textContent = 'جاري تحميل الإعلانات...';
   try {
     const { data, error } = await authClient.from('property_listings')
-      .select('id,title,location,property_type,listing_type,price,description,phone,media_urls,created_at,moderation_status')
+      .select('id,owner_id,title,location,property_type,listing_type,price,description,phone,media_urls,created_at,moderation_status')
       .eq('moderation_status', 'approved')
       .order('created_at', { ascending: false });
     if (version !== listingLoadVersion) return;
@@ -981,17 +1435,21 @@ async function loadPropertyListings() {
     rentalGrid.querySelectorAll('[data-published-rental]').forEach((card) => card.remove());
     const cards = document.createDocumentFragment();
     const rentals = document.createDocumentFragment();
+    await Promise.all(data.map(async listing => {
+      listing.mediaDisplayUrls = await resolveListingMedia(listing);
+      knownListings.set(listing.id, listing);
+    }));
     data.forEach((listing) => {
       if (listing.listing_type === 'rent') {
         const rental = document.createElement('article');
         rental.className = 'rental-card';
         rental.dataset.publishedRental = 'true';
+        rental.dataset.listingId = listing.id;
         const phone = /^\+?[0-9]{7,15}$/.test(listing.phone) ? listing.phone : '';
-        const firstMedia = Array.isArray(listing.media_urls) ? listing.media_urls[0] : null;
-        const firstIsVideo = firstMedia && /\.(mp4|webm|mov)$/i.test(firstMedia);
-        const mediaMarkup = firstMedia ? (firstIsVideo
-          ? `<video class="rental-media" src="${escapeHtml(firstMedia)}" muted preload="metadata"></video>`
-          : `<img class="rental-media" src="${escapeHtml(firstMedia)}" alt="صورة الإعلان" loading="lazy">`) : '<div class="rental-icon">⌂</div>';
+        const firstMedia = listing.mediaDisplayUrls[0];
+        const mediaMarkup = firstMedia ? (firstMedia.isVideo
+          ? `<video class="rental-media" src="${escapeHtml(firstMedia.url)}" muted preload="metadata"></video>`
+          : `<img class="rental-media" src="${escapeHtml(firstMedia.url)}" alt="صورة الإعلان" loading="lazy">`) : '<div class="rental-icon">⌂</div>';
         rental.innerHTML = `${mediaMarkup}<div><span>${escapeHtml(listing.property_type === 'shop' ? 'محل للإيجار' : 'عقار للإيجار')}</span><h3>${escapeHtml(listing.title)}</h3><p>${escapeHtml(listing.location)} · ${escapeHtml(listing.description)}</p></div><strong>${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} <small>ج.م / شهر</small></strong>${phone ? `<a class="rental-arrow" href="tel:${phone}" aria-label="اتصل بالمعلن">←</a>` : ''}`;
         rentals.appendChild(rental);
         return;
@@ -999,15 +1457,15 @@ async function loadPropertyListings() {
       const card = document.createElement('article');
       card.className = 'property-card';
       card.dataset.publishedListing = 'true';
+      card.dataset.listingId = listing.id;
       card.dataset.type = `${listing.property_type} ${listing.listing_type}`;
       card.dataset.search = `${listing.title} ${listing.location} ${listing.description}`;
       const image = listing.property_type === 'land' ? 'image-land' : listing.property_type === 'flat' ? 'image-flat' : 'image-home';
       const phone = /^\+?[0-9]{7,15}$/.test(listing.phone) ? listing.phone : '';
-      const firstMedia = Array.isArray(listing.media_urls) ? listing.media_urls[0] : null;
-      const firstIsVideo = firstMedia && /\.(mp4|webm|mov)$/i.test(firstMedia);
-      const mediaMarkup = firstMedia ? (firstIsVideo
-        ? `<video class="property-media" src="${escapeHtml(firstMedia)}" muted controls preload="metadata"></video>`
-        : `<img class="property-media" src="${escapeHtml(firstMedia)}" alt="صورة الإعلان" loading="lazy">`) : '';
+      const firstMedia = listing.mediaDisplayUrls[0];
+      const mediaMarkup = firstMedia ? (firstMedia.isVideo
+        ? `<video class="property-media" src="${escapeHtml(firstMedia.url)}" muted preload="metadata"></video>`
+        : `<img class="property-media" src="${escapeHtml(firstMedia.url)}" alt="صورة الإعلان" loading="lazy">`) : '';
       card.innerHTML = `<div class="property-image ${image}${mediaMarkup ? ' has-media' : ''}">${mediaMarkup}<span class="listing-tag">للبيع</span><button class="save-button" aria-label="أضف للمفضلة">♡</button><span class="image-label">${escapeHtml(listing.location)}</span></div><div class="property-info"><div class="property-title-row"><h3>${escapeHtml(listing.title)}</h3></div><p>${escapeHtml(listing.description)}</p><div class="property-footer"><strong>${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} <small>ج.م</small></strong>${phone ? `<a class="contact-link" href="tel:${phone}">اتصل: ${escapeHtml(phone)}</a>` : '<span>رقم التواصل غير صالح</span>'}</div></div>`;
       cards.appendChild(card);
     });
@@ -1036,7 +1494,7 @@ document.getElementById('openListingBtn').addEventListener('click', async () => 
     const { data, error } = await authClient.auth.getSession();
     if (error) throw error;
     if (data.session?.user) {
-      showListingMessage('');
+      prepareNewListing();
       openModal(listingModal);
     } else {
       pendingListing = true;
@@ -1085,18 +1543,15 @@ document.getElementById('listingForm').addEventListener('submit', async (event) 
   event.preventDefault();
   const form = event.currentTarget;
   const submit = document.getElementById('listingSubmit');
-  const listingId = crypto.randomUUID();
   const mediaFiles = Array.from(document.getElementById('listingMedia').files || []);
   const listing = {
-    id: listingId,
     title: document.getElementById('listingName').value.trim(),
     location: document.getElementById('listingLocation').value.trim(),
     property_type: document.getElementById('listingPropertyType').value,
     listing_type: document.getElementById('listingType').value,
     price: Number(document.getElementById('listingPrice').value),
     description: document.getElementById('listingDescription').value.trim(),
-    phone: document.getElementById('listingPhone').value.trim(),
-    media_urls: []
+    phone: document.getElementById('listingPhone').value.trim()
   };
   if (listing.title.length < 3 || listing.location.length < 2 || listing.description.length < 3 ||
       !Number.isFinite(listing.price) || listing.price <= 0 || !/^\+?[0-9]{7,15}$/.test(listing.phone)) {
@@ -1110,43 +1565,77 @@ document.getElementById('listingForm').addEventListener('submit', async (event) 
   submit.disabled = true;
   showListingMessage('');
   const uploadedPaths = [];
+  let createdListingId = null;
   try {
     await validateListingMedia(mediaFiles);
     const { data, error: sessionError } = await authClient.auth.getSession();
     if (sessionError) throw sessionError;
-    if (!data.session?.user) {
-      showListingMessage('انتهت جلسة الدخول. سجّل الدخول ثم حاول نشر الإعلان مجدداً.');
-      return;
+    const user = data.session?.user;
+    if (!user) throw new Error('انتهت جلسة الدخول. سجّل الدخول ثم حاول مجدداً.');
+
+    const isEditing = Boolean(editingListing);
+    const listingId = editingListing?.id || crypto.randomUUID();
+    const ownerId = editingListing?.owner_id || user.id;
+    const retainedPaths = editingListing
+      ? (await Promise.all((editingListing.media_urls || []).map(getStorageObjectPath))).filter(Boolean)
+      : [];
+    if (retainedPaths.length + mediaFiles.length > 8) {
+      throw new Error('يمكن أن يحتوي الإعلان على 8 صور أو مقاطع كحد أقصى إجمالاً.');
     }
-    const userId = data.session.user.id;
+    if (!isEditing) {
+      const { error } = await authClient.from('property_listings').insert({
+        id: listingId,
+        ...listing,
+        media_urls: []
+      });
+      if (error) throw error;
+      createdListingId = listingId;
+    }
+
+    const uploadedMediaPaths = [];
     for (let index = 0; index < mediaFiles.length; index++) {
       const file = mediaFiles[index];
       const safeName = file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g, '-').replace(/-{2,}/g, '-').slice(-100);
-      const path = `${userId}/${listingId}/${index}-${safeName || 'media'}`;
+      const path = `${ownerId}/${listingId}/${retainedPaths.length + index}-${safeName || 'media'}`;
       const { error: uploadError } = await authClient.storage
         .from('property-listings')
         .upload(path, file, { cacheControl: '3600', upsert: false });
       if (uploadError) throw uploadError;
       uploadedPaths.push(path);
-      const { data: publicMedia } = authClient.storage
-        .from('property-listings')
-        .getPublicUrl(path);
-      if (publicMedia?.publicUrl) listing.media_urls.push(publicMedia.publicUrl);
+      uploadedMediaPaths.push(path);
     }
-    const { error } = await authClient.from('property_listings').insert(listing);
-    if (error) throw error;
+
+    if (isEditing || uploadedMediaPaths.length) {
+      const { error } = await authClient.from('property_listings')
+        .update({ ...listing, media_urls: [...retainedPaths, ...uploadedMediaPaths] })
+        .eq('id', listingId)
+        .select('id')
+        .single();
+      if (error) throw error;
+    }
+
     form.reset();
+    prepareNewListing();
     closeModal(listingModal);
-    showToast('تم إرسال إعلانك بانتظار اعتماد الإدارة.');
+    showToast(isEditing ? 'تم حفظ تعديلات الإعلان.' : 'تم إرسال إعلانك بانتظار اعتماد الإدارة.');
+    await loadMyListings();
+    await loadAdminListings();
     await loadPropertyListings();
   } catch (error) {
+    const cleanupErrors = [];
     if (uploadedPaths.length) {
-      await authClient.storage.from('property-listings').remove(uploadedPaths);
+      const { error: mediaError } = await authClient.storage.from('property-listings').remove(uploadedPaths);
+      if (mediaError) cleanupErrors.push(`تعذر تنظيف الملفات المرفوعة: ${mediaError.message}`);
     }
-    console.error('Failed to publish property listing:', error);
-    showListingMessage(error instanceof Error && error.message
+    if (createdListingId) {
+      const { error: listingError } = await authClient.from('property_listings').delete().eq('id', createdListingId);
+      if (listingError) cleanupErrors.push(`تعذر حذف الإعلان غير المكتمل: ${listingError.message}`);
+    }
+    console.error('Failed to save property listing:', error, cleanupErrors);
+    const message = error instanceof Error && error.message
       ? error.message
-      : 'تعذر نشر الإعلان. تحقق من الاتصال وإعدادات قاعدة البيانات ثم حاول مجدداً.');
+      : 'تعذر حفظ الإعلان. تحقق من الاتصال وإعدادات قاعدة البيانات ثم حاول مجدداً.';
+    showListingMessage(cleanupErrors.length ? `${message} ${cleanupErrors.join(' ')}` : message);
   } finally {
     submit.disabled = false;
   }
