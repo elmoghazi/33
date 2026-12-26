@@ -345,12 +345,6 @@ body { font-size: 16px; }
           <label for="listingLivingRoom">الصالة</label>
           <select id="listingLivingRoom" required><option value="">اختر عدد القطع</option><option value="one">قطعة واحدة</option><option value="two">قطعتان</option></select>
         </div>
-        <label for="listingLandOwnership">ملكية الأرض</label>
-        <select id="listingLandOwnership" required><option value="">اختر نوع الملكية</option><option value="shared">مشاع</option><option value="separated">مفرزة</option></select>
-        <div id="separatedLandFields" hidden>
-          <label for="listingSeparatedLandArea">مساحة الأرض المفرزة بالمتر المربع</label>
-          <input id="listingSeparatedLandArea" type="number" min="0.01" max="1000000" step="0.01" disabled>
-        </div>
         <label for="listingDescription">وصف العقار</label>
         <textarea id="listingDescription" minlength="3" maxlength="1000" rows="3" required></textarea>
         <label for="listingPhone">رقم هاتف المعلن (اختياري)</label>
@@ -695,7 +689,7 @@ async function loadAdminListings() {
     return;
   }
   const { data, error } = await authClient.from('property_listings')
-    .select('id,owner_id,title,location,map_location,street_name,street_width,side_street_name,side_street_width,property_type,listing_type,price,area_sqm,floor_number,finishing_type,street_rooms,inner_rooms,bathrooms,kitchen_type,living_room_layout,land_ownership,separated_land_area,description,phone,media_urls,created_at,moderation_status')
+    .select('id,owner_id,title,location,map_location,street_name,street_width,side_street_name,side_street_width,property_type,listing_type,price,area_sqm,floor_number,finishing_type,street_rooms,inner_rooms,bathrooms,kitchen_type,living_room_layout,description,phone,media_urls,created_at,moderation_status')
     .order('created_at', { ascending: false });
   if (error) {
     container.textContent = 'تعذر تحميل الإعلانات: ' + error.message;
@@ -721,7 +715,7 @@ async function loadMyListings() {
     return;
   }
   const { data, error } = await authClient.from('property_listings')
-    .select('id,owner_id,title,location,map_location,street_name,street_width,side_street_name,side_street_width,property_type,listing_type,price,area_sqm,floor_number,finishing_type,street_rooms,inner_rooms,bathrooms,kitchen_type,living_room_layout,land_ownership,separated_land_area,description,phone,media_urls,moderation_status')
+    .select('id,owner_id,title,location,map_location,street_name,street_width,side_street_name,side_street_width,property_type,listing_type,price,area_sqm,floor_number,finishing_type,street_rooms,inner_rooms,bathrooms,kitchen_type,living_room_layout,description,phone,media_urls,moderation_status')
     .eq('owner_id', session.user.id)
     .eq('moderation_status', 'pending')
     .order('created_at', { ascending: false });
@@ -1519,17 +1513,10 @@ function updateListingConditionalFields() {
     field.disabled = isLand;
     field.required = !isLand && !field.hasAttribute('data-optional');
   });
-
-  const isSeparated = document.getElementById('listingLandOwnership').value === 'separated';
-  const separatedLandFields = document.getElementById('separatedLandFields');
-  separatedLandFields.hidden = !isSeparated;
-  document.getElementById('listingSeparatedLandArea').disabled = !isSeparated;
-  document.getElementById('listingSeparatedLandArea').required = isSeparated;
 }
 
 document.getElementById('listingHasSideStreet').addEventListener('change', updateListingConditionalFields);
 document.getElementById('listingPropertyType').addEventListener('change', updateListingConditionalFields);
-document.getElementById('listingLandOwnership').addEventListener('change', updateListingConditionalFields);
 
 function prepareNewListing() {
   editingListing = null;
@@ -1573,8 +1560,6 @@ async function openListingEditor(listing = null) {
   document.getElementById('listingBathrooms').value = listing.bathrooms ?? '';
   document.getElementById('listingKitchenType').value = listing.kitchen_type || '';
   document.getElementById('listingLivingRoom').value = listing.living_room_layout || '';
-  document.getElementById('listingLandOwnership').value = listing.land_ownership || '';
-  document.getElementById('listingSeparatedLandArea').value = listing.separated_land_area ?? '';
   updateListingConditionalFields();
   document.getElementById('listingDescription').value = listing.description;
   document.getElementById('listingPhone').value = listing.phone || '';
@@ -1689,8 +1674,7 @@ function openListingDetail(id) {
     ['الغرف الداخلية', listing.inner_rooms],
     ['الحمامات', listing.bathrooms],
     ['المطبخ', listing.kitchen_type === 'open' ? 'نظام أمريكي مفتوح' : listing.kitchen_type === 'traditional' ? 'عادي' : null],
-    ['الصالة', listing.living_room_layout === 'two' ? 'قطعتان' : listing.living_room_layout === 'one' ? 'قطعة واحدة' : null],
-    ['ملكية الأرض', listing.land_ownership === 'shared' ? 'مشاع' : listing.land_ownership === 'separated' ? `مفرزة · ${listing.separated_land_area} م²` : null]
+    ['الصالة', listing.living_room_layout === 'two' ? 'قطعتان' : listing.living_room_layout === 'one' ? 'قطعة واحدة' : null]
   ];
   details.forEach(([label, value]) => {
     if (value === null || value === undefined || value === '') return;
@@ -1738,7 +1722,7 @@ async function loadPropertyListings() {
   status.textContent = 'جاري تحميل الإعلانات...';
   try {
     const { data, error } = await authClient.from('property_listings')
-      .select('id,owner_id,title,location,map_location,street_name,street_width,side_street_name,side_street_width,property_type,listing_type,price,area_sqm,floor_number,finishing_type,street_rooms,inner_rooms,bathrooms,kitchen_type,living_room_layout,land_ownership,separated_land_area,description,phone,media_urls,created_at,moderation_status')
+      .select('id,owner_id,title,location,map_location,street_name,street_width,side_street_name,side_street_width,property_type,listing_type,price,area_sqm,floor_number,finishing_type,street_rooms,inner_rooms,bathrooms,kitchen_type,living_room_layout,description,phone,media_urls,created_at,moderation_status')
       .eq('moderation_status', 'approved')
       .order('created_at', { ascending: false });
     if (version !== listingLoadVersion) return;
@@ -1846,7 +1830,6 @@ document.getElementById('listingForm').addEventListener('submit', async (event) 
   const mediaFiles = Array.from(document.getElementById('listingMedia').files || []);
   const isLand = document.getElementById('listingPropertyType').value === 'land';
   const hasSideStreet = document.getElementById('listingHasSideStreet').checked;
-  const isSeparated = document.getElementById('listingLandOwnership').value === 'separated';
   const listing = {
     title: document.getElementById('listingName').value.trim(),
     location: document.getElementById('listingLocation').value.trim(),
@@ -1866,8 +1849,6 @@ document.getElementById('listingForm').addEventListener('submit', async (event) 
     bathrooms: isLand ? null : Number(document.getElementById('listingBathrooms').value),
     kitchen_type: isLand ? null : document.getElementById('listingKitchenType').value,
     living_room_layout: isLand ? null : document.getElementById('listingLivingRoom').value,
-    land_ownership: document.getElementById('listingLandOwnership').value,
-    separated_land_area: isSeparated ? Number(document.getElementById('listingSeparatedLandArea').value) : null,
     description: document.getElementById('listingDescription').value.trim(),
     phone: document.getElementById('listingPhone').value.trim() || null
   };
@@ -1881,8 +1862,6 @@ document.getElementById('listingForm').addEventListener('submit', async (event) 
       (!isLand && [listing.street_rooms, listing.inner_rooms, listing.bathrooms].some(value => !Number.isInteger(value) || value < 0)) ||
       (!isLand && !['traditional', 'open'].includes(listing.kitchen_type)) ||
       (!isLand && !['one', 'two'].includes(listing.living_room_layout)) ||
-      !['shared', 'separated'].includes(listing.land_ownership) ||
-      (isSeparated && (!Number.isFinite(listing.separated_land_area) || listing.separated_land_area <= 0)) ||
       listing.description.length < 3) {
     showListingMessage('تحقق من تفاصيل الإعلان، ورقم الهاتف، ورابط الموقع أو الإحداثيات إذا أُدخلت.');
     return;
