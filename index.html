@@ -1812,7 +1812,7 @@ async function validateListingMedia(mediaFiles) {
   }
 }
 
-document.getElementById('listingForm').addEventListener('submit', async (event) =>
+document.getElementById('listingForm').addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const submit = document.getElementById('listingSubmit');
