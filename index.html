@@ -302,26 +302,56 @@ body { font-size: 16px; }
     <section class="modal listing-modal" role="dialog" aria-modal="true" aria-labelledby="listingTitle">
       <button class="modal-close" data-close-modal aria-label="إغلاق">×</button>
       <h2 id="listingTitle">أضف <em>إعلان عقار</em></h2>
-      <p class="modal-description">سيظهر الإعلان ورقم التواصل للزوار بعد اعتماد الإدارة.</p>
+      <p class="modal-description">أدخل تفاصيل العقار بدقة. يظهر الإعلان بعد مراجعة الإدارة.</p>
       <form id="listingForm" class="listing-form">
         <label for="listingName">عنوان الإعلان</label>
         <input id="listingName" minlength="3" maxlength="100" required>
         <label for="listingLocation">المنطقة</label>
         <input id="listingLocation" minlength="2" maxlength="100" required>
+        <label for="listingMapLocation">الموقع على Google Maps أو الإحداثيات</label>
+        <input id="listingMapLocation" maxlength="500" placeholder="رابط Google Maps أو مثال: 27.12345, 31.12345" required>
+        <label for="listingStreetName">اسم الشارع</label>
+        <input id="listingStreetName" minlength="2" maxlength="100" required>
+        <label for="listingStreetWidth">عرض الشارع بالمتر</label>
+        <input id="listingStreetWidth" type="number" min="0.1" max="500" step="0.1" required>
+        <label class="listing-consent"><input id="listingHasSideStreet" type="checkbox"> العقار يطل على شارع جانبي</label>
+        <div id="sideStreetFields" hidden>
+          <label for="listingSideStreetName">اسم الشارع الجانبي</label>
+          <input id="listingSideStreetName" minlength="2" maxlength="100" disabled>
+          <label for="listingSideStreetWidth">عرض الشارع الجانبي بالمتر</label>
+          <input id="listingSideStreetWidth" type="number" min="0.1" max="500" step="0.1" disabled>
+        </div>
         <label for="listingPropertyType">نوع العقار</label>
         <select id="listingPropertyType" required><option value="">اختر النوع</option><option value="home">منزل</option><option value="land">أرض</option><option value="flat">شقة</option><option value="shop">محل</option></select>
-        <label for="listingType">نوع الإعلان</label>
-        <select id="listingType" required><option value="">اختر النوع</option><option value="sale">للبيع</option><option value="rent">للإيجار</option></select>
-        <label for="listingPrice">السعر بالجنيه المصري (شهرياً للإيجار)</label>
+        <input id="listingType" type="hidden" value="sale">
+        <label for="listingPrice">السعر بالجنيه المصري</label>
         <input id="listingPrice" type="number" min="0.01" max="9999999999.99" step="0.01" required>
+        <label for="listingArea">المساحة بالمتر المربع</label>
+        <input id="listingArea" type="number" min="0.01" max="1000000" step="0.01" required>
+        <div id="buildingFields">
+          <label for="listingStreetRooms">عدد الغرف المطلة على الشارع</label>
+          <input id="listingStreetRooms" type="number" min="0" max="100" step="1" required>
+          <label for="listingInnerRooms">عدد الغرف الداخلية</label>
+          <input id="listingInnerRooms" type="number" min="0" max="100" step="1" required>
+          <label for="listingBathrooms">عدد الحمامات</label>
+          <input id="listingBathrooms" type="number" min="0" max="100" step="1" required>
+          <label for="listingKitchenType">نوع المطبخ</label>
+          <select id="listingKitchenType" required><option value="">اختر نوع المطبخ</option><option value="traditional">عادي</option><option value="open">نظام أمريكي مفتوح</option></select>
+          <label for="listingLivingRoom">الصالة</label>
+          <select id="listingLivingRoom" required><option value="">اختر عدد القطع</option><option value="one">قطعة واحدة</option><option value="two">قطعتان</option></select>
+        </div>
+        <label for="listingLandOwnership">ملكية الأرض</label>
+        <select id="listingLandOwnership" required><option value="">اختر نوع الملكية</option><option value="shared">مشاع</option><option value="separated">مفرزة</option></select>
+        <div id="separatedLandFields" hidden>
+          <label for="listingSeparatedLandArea">مساحة الأرض المفرزة بالمتر المربع</label>
+          <input id="listingSeparatedLandArea" type="number" min="0.01" max="1000000" step="0.01" disabled>
+        </div>
         <label for="listingDescription">وصف العقار</label>
         <textarea id="listingDescription" minlength="3" maxlength="1000" rows="3" required></textarea>
-        <label for="listingPhone">رقم التواصل (أرقام إنجليزية ويمكن البدء بـ +)</label>
-        <input id="listingPhone" type="tel" pattern="\+?[0-9]{7,15}" required>
-        <label for="listingMedia">صور أو مقاطع قصيرة</label>
-        <input id="listingMedia" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple>
-        <p class="listing-media-hint" id="listingMediaHint">حتى 8 ملفات: الصور حتى 10 ميجابايت، والفيديو حتى 50 ميجابايت ومدة لا تتجاوز 60 ثانية.</p>
-        <label class="listing-consent"><input id="listingConsent" type="checkbox" required> أوافق على إظهار رقم التواصل والتفاصيل والوسائط للزوار بعد الاعتماد.</label>
+        <label for="listingMedia">صور العقار (صور فقط)</label>
+        <input id="listingMedia" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        <p class="listing-media-hint" id="listingMediaHint">حتى 8 صور، بحد أقصى 10 ميجابايت للصورة.</p>
+        <label class="listing-consent"><input id="listingConsent" type="checkbox" required> أوافق على إظهار تفاصيل العقار وصوره للزوار بعد اعتماد الإدارة.</label>
         <button class="button button-green modal-submit" id="listingSubmit" type="submit">إرسال للإدارة للمراجعة</button>
       </form>
       <p class="auth-feedback" id="listingMessage" role="status" aria-live="polite"></p>
@@ -654,7 +684,7 @@ async function loadAdminListings() {
     return;
   }
   const { data, error } = await authClient.from('property_listings')
-    .select('id,owner_id,title,location,property_type,listing_type,price,description,phone,media_urls,created_at,moderation_status')
+    .select('id,owner_id,title,location,map_location,street_name,street_width,side_street_name,side_street_width,property_type,listing_type,price,area_sqm,street_rooms,inner_rooms,bathrooms,kitchen_type,living_room_layout,land_ownership,separated_land_area,description,phone,media_urls,created_at,moderation_status')
     .order('created_at', { ascending: false });
   if (error) {
     container.textContent = 'تعذر تحميل الإعلانات: ' + error.message;
@@ -667,7 +697,7 @@ async function loadAdminListings() {
   data.forEach(listing => knownListings.set(listing.id, listing));
   container.innerHTML = data.map(listing => `
     <article class="admin-listing-item">
-      <div><strong>${escapeHtml(listing.title)}</strong><small>${escapeHtml(listing.location)} · ${listing.listing_type === 'sale' ? 'للبيع' : 'للإيجار'} · ${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} ج.م · ${listingStatusLabel(listing.moderation_status)}</small><small>${escapeHtml(listing.description)}</small><small>التواصل: ${escapeHtml(listing.phone)}</small></div>
+      <div><strong>${escapeHtml(listing.title)}</strong><small>${escapeHtml(listing.location)} · ${listing.listing_type === 'sale' ? 'للبيع' : 'للإيجار'} · ${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} ج.م · ${listingStatusLabel(listing.moderation_status)}</small><small>المساحة: ${escapeHtml(listing.area_sqm)} م² · الشارع: ${escapeHtml(listing.street_name)} (${escapeHtml(listing.street_width)} م)${listing.side_street_name ? ` · الشارع الجانبي: ${escapeHtml(listing.side_street_name)} (${escapeHtml(listing.side_street_width)} م)` : ''}</small><small>${escapeHtml(listing.description)}</small></div>
       <div class="admin-listing-actions"><a class="admin-btn" href="${whatsappInquiryUrl(listing)}" target="_blank" rel="noopener noreferrer">استفسار واتساب</a><button class="admin-btn" type="button" data-edit-listing="${listing.id}">تعديل</button>${listing.moderation_status === 'approved' ? `<button class="admin-btn reject" type="button" data-set-listing-status="rejected" data-listing-id="${listing.id}">إلغاء النشر</button>` : `<button class="admin-btn approve" type="button" data-set-listing-status="approved" data-listing-id="${listing.id}">اعتماد ونشر</button>`}<button class="admin-btn del" type="button" data-delete-listing="${listing.id}">حذف</button></div>
     </article>`).join('');
 }
@@ -680,7 +710,7 @@ async function loadMyListings() {
     return;
   }
   const { data, error } = await authClient.from('property_listings')
-    .select('id,owner_id,title,location,property_type,listing_type,price,description,phone,media_urls,moderation_status')
+    .select('id,owner_id,title,location,map_location,street_name,street_width,side_street_name,side_street_width,property_type,listing_type,price,area_sqm,street_rooms,inner_rooms,bathrooms,kitchen_type,living_room_layout,land_ownership,separated_land_area,description,phone,media_urls,moderation_status')
     .eq('owner_id', session.user.id)
     .eq('moderation_status', 'pending')
     .order('created_at', { ascending: false });
@@ -693,7 +723,7 @@ async function loadMyListings() {
     return;
   }
   data.forEach(listing => knownListings.set(listing.id, listing));
-  container.innerHTML = data.map(listing => `<article class="admin-listing-item"><div><strong>${escapeHtml(listing.title)}</strong><small>${escapeHtml(listing.location)} · بانتظار الاعتماد</small></div><div class="admin-listing-actions"><a class="admin-btn" href="${whatsappInquiryUrl(listing)}" target="_blank" rel="noopener noreferrer">استفسار واتساب</a><button class="admin-btn" type="button" data-edit-listing="${listing.id}">تعديل</button><button class="admin-btn del" type="button" data-delete-listing="${listing.id}">حذف</button></div></article>`).join('');
+  container.innerHTML = data.map(listing => `    <article class="admin-listing-item"><div><strong>${escapeHtml(listing.title)}</strong><small>${escapeHtml(listing.location)} · ${escapeHtml(listing.area_sqm)} م² · بانتظار الاعتماد</small></div><div class="admin-listing-actions"><a class="admin-btn" href="${whatsappInquiryUrl(listing)}" target="_blank" rel="noopener noreferrer">استفسار واتساب</a><button class="admin-btn" type="button" data-edit-listing="${listing.id}">تعديل</button><button class="admin-btn del" type="button" data-delete-listing="${listing.id}">حذف</button></div></article>`).join('');
 }
 
 async function moderatePropertyListing(id, status) {
@@ -733,7 +763,7 @@ async function deletePropertyListing(id) {
   const { data: { session } } = await authClient.auth.getSession();
   const isAdmin = session?.user?.app_metadata?.app_role === 'admin';
   const { data: listing, error: readError } = await authClient.from('property_listings')
-    .select('id,owner_id,title,media_urls,moderation_status').eq('id', id).single();
+  .select('id,owner_id,title,media_urls,moderation_status').eq('id', id).single();
   if (readError) {
     showAdminAlert('تعذر العثور على الإعلان: ' + readError.message);
     return;
@@ -1462,12 +1492,41 @@ function showListingMessage(message, isSuccess = false) {
 let editingListing = null;
 let listingLoadVersion = 0;
 
+function updateListingConditionalFields() {
+  const hasSideStreet = document.getElementById('listingHasSideStreet').checked;
+  const sideStreetFields = document.getElementById('sideStreetFields');
+  sideStreetFields.hidden = !hasSideStreet;
+  document.getElementById('listingSideStreetName').disabled = !hasSideStreet;
+  document.getElementById('listingSideStreetName').required = hasSideStreet;
+  document.getElementById('listingSideStreetWidth').disabled = !hasSideStreet;
+  document.getElementById('listingSideStreetWidth').required = hasSideStreet;
+
+  const isLand = document.getElementById('listingPropertyType').value === 'land';
+  const buildingFields = document.getElementById('buildingFields');
+  buildingFields.hidden = isLand;
+  buildingFields.querySelectorAll('input, select').forEach(field => {
+    field.disabled = isLand;
+    field.required = !isLand;
+  });
+
+  const isSeparated = document.getElementById('listingLandOwnership').value === 'separated';
+  const separatedLandFields = document.getElementById('separatedLandFields');
+  separatedLandFields.hidden = !isSeparated;
+  document.getElementById('listingSeparatedLandArea').disabled = !isSeparated;
+  document.getElementById('listingSeparatedLandArea').required = isSeparated;
+}
+
+document.getElementById('listingHasSideStreet').addEventListener('change', updateListingConditionalFields);
+document.getElementById('listingPropertyType').addEventListener('change', updateListingConditionalFields);
+document.getElementById('listingLandOwnership').addEventListener('change', updateListingConditionalFields);
+
 function prepareNewListing() {
   editingListing = null;
   document.getElementById('listingForm').reset();
   document.getElementById('listingMedia').disabled = false;
-  document.getElementById('listingMediaHint').textContent = 'حتى 8 ملفات: الصور حتى 10 ميجابايت، والفيديو حتى 50 ميجابايت ومدة لا تتجاوز 60 ثانية.';
+  document.getElementById('listingMediaHint').textContent = 'حتى 8 صور، بحد أقصى 10 ميجابايت للصورة.';
   document.getElementById('listingSubmit').textContent = 'إرسال للإدارة للمراجعة';
+  updateListingConditionalFields();
   showListingMessage('');
 }
 
@@ -1486,16 +1545,30 @@ async function openListingEditor(listing = null) {
   editingListing = listing;
   document.getElementById('listingName').value = listing.title;
   document.getElementById('listingLocation').value = listing.location;
+  document.getElementById('listingMapLocation').value = listing.map_location || '';
+  document.getElementById('listingStreetName').value = listing.street_name || '';
+  document.getElementById('listingStreetWidth').value = listing.street_width ?? '';
+  document.getElementById('listingHasSideStreet').checked = Boolean(listing.side_street_name || listing.side_street_width);
+  document.getElementById('listingSideStreetName').value = listing.side_street_name || '';
+  document.getElementById('listingSideStreetWidth').value = listing.side_street_width ?? '';
   document.getElementById('listingPropertyType').value = listing.property_type;
   document.getElementById('listingType').value = listing.listing_type;
   document.getElementById('listingPrice').value = listing.price;
+  document.getElementById('listingArea').value = listing.area_sqm ?? '';
+  document.getElementById('listingStreetRooms').value = listing.street_rooms ?? '';
+  document.getElementById('listingInnerRooms').value = listing.inner_rooms ?? '';
+  document.getElementById('listingBathrooms').value = listing.bathrooms ?? '';
+  document.getElementById('listingKitchenType').value = listing.kitchen_type || '';
+  document.getElementById('listingLivingRoom').value = listing.living_room_layout || '';
+  document.getElementById('listingLandOwnership').value = listing.land_ownership || '';
+  document.getElementById('listingSeparatedLandArea').value = listing.separated_land_area ?? '';
+  updateListingConditionalFields();
   document.getElementById('listingDescription').value = listing.description;
-  document.getElementById('listingPhone').value = listing.phone;
   document.getElementById('listingConsent').checked = true;
   document.getElementById('listingMedia').value = '';
   const mediaInput = document.getElementById('listingMedia');
   mediaInput.disabled = false;
-  document.getElementById('listingMediaHint').textContent = 'الوسائط الحالية ستبقى، ويمكنك إضافة ملفات جديدة.';
+  document.getElementById('listingMediaHint').textContent = 'الصور الحالية ستبقى، ويمكنك إضافة صور جديدة.';
   document.getElementById('listingSubmit').textContent = 'حفظ التعديلات';
   showListingMessage('');
   openModal(listingModal);
@@ -1505,7 +1578,7 @@ async function resolveListingMedia(listing) {
   const media = Array.isArray(listing.media_urls) ? listing.media_urls : [];
   return (await Promise.all(media.map(async value => {
     const path = await getStorageObjectPath(value);
-    if (!path) return null;
+    if (!path || !/\.(jpe?g|png|webp)$/i.test(path)) return null;
     const { data, error } = await authClient.storage.from('property-listings').createSignedUrl(path, 86400);
     if (error) {
       console.error('Failed to sign listing media URL:', error);
@@ -1522,7 +1595,7 @@ function renderListingGallery(listing, activeIndex = 0) {
   if (!media.length) {
     const empty = document.createElement('p');
     empty.className = 'listing-detail-main';
-    empty.textContent = 'لا توجد صور أو مقاطع مرفقة بهذا الإعلان.';
+    empty.textContent = 'لا توجد صور مرفقة بهذا الإعلان.';
     container.appendChild(empty);
     return;
   }
@@ -1560,6 +1633,19 @@ function renderListingGallery(listing, activeIndex = 0) {
   }
 }
 
+function getMapUrl(value) {
+  const coordinates = /^\s*(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(value);
+  if (coordinates) return `https://www.google.com/maps?q=${encodeURIComponent(`${coordinates[1]},${coordinates[2]}`)}`;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && (url.hostname === 'maps.app.goo.gl' || url.hostname.endsWith('.google.com') || url.hostname === 'google.com')
+      ? url.href
+      : 'https://www.google.com/maps';
+  } catch {
+    return 'https://www.google.com/maps';
+  }
+}
+
 function openListingDetail(id) {
   const listing = knownListings.get(id);
   if (!listing) return;
@@ -1572,10 +1658,39 @@ function openListingDetail(id) {
   const type = document.createElement('p');
   type.textContent = `${listing.listing_type === 'rent' ? 'للإيجار' : 'للبيع'} · ${listing.location}`;
   const price = document.createElement('strong');
-  price.textContent = `${new Intl.NumberFormat('ar-EG').format(listing.price)} ج.م${listing.listing_type === 'rent' ? ' / شهر' : ''}`;
+  price.textContent = `${new Intl.NumberFormat('ar-EG').format(listing.price)} ج.م`;
+  info.append(title, type, price);
+
+  const details = [
+    ['المساحة', listing.area_sqm ? `${listing.area_sqm} م²` : null],
+    ['الموقع على الخريطة', listing.map_location],
+    ['الشارع', listing.street_name ? `${listing.street_name} · عرضه ${listing.street_width} م` : null],
+    ['الشارع الجانبي', listing.side_street_name ? `${listing.side_street_name} · عرضه ${listing.side_street_width} م` : null],
+    ['الغرف المطلة على الشارع', listing.street_rooms],
+    ['الغرف الداخلية', listing.inner_rooms],
+    ['الحمامات', listing.bathrooms],
+    ['المطبخ', listing.kitchen_type === 'open' ? 'نظام أمريكي مفتوح' : listing.kitchen_type === 'traditional' ? 'عادي' : null],
+    ['الصالة', listing.living_room_layout === 'two' ? 'قطعتان' : listing.living_room_layout === 'one' ? 'قطعة واحدة' : null],
+    ['ملكية الأرض', listing.land_ownership === 'shared' ? 'مشاع' : listing.land_ownership === 'separated' ? `مفرزة · ${listing.separated_land_area} م²` : null]
+  ];
+  details.forEach(([label, value]) => {
+    if (value === null || value === undefined || value === '') return;
+    const detail = document.createElement('p');
+    detail.textContent = `${label}: ${value}`;
+    info.appendChild(detail);
+  });
   const description = document.createElement('p');
   description.textContent = listing.description;
-  info.append(title, type, price, description);
+  info.appendChild(description);
+  if (listing.map_location) {
+    const mapLink = document.createElement('a');
+    mapLink.className = 'contact-link';
+    mapLink.href = getMapUrl(listing.map_location);
+    mapLink.target = '_blank';
+    mapLink.rel = 'noopener noreferrer';
+    mapLink.textContent = 'فتح الموقع على الخريطة';
+    info.appendChild(mapLink);
+  }
   if (/^\+?[0-9]{7,15}$/.test(listing.phone)) {
     const contact = document.createElement('a');
     contact.className = 'contact-link';
@@ -1596,7 +1711,7 @@ async function loadPropertyListings() {
   status.textContent = 'جاري تحميل الإعلانات...';
   try {
     const { data, error } = await authClient.from('property_listings')
-      .select('id,owner_id,title,location,property_type,listing_type,price,description,phone,media_urls,created_at,moderation_status')
+      .select('id,owner_id,title,location,map_location,street_name,street_width,side_street_name,side_street_width,property_type,listing_type,price,area_sqm,street_rooms,inner_rooms,bathrooms,kitchen_type,living_room_layout,land_ownership,separated_land_area,description,phone,media_urls,created_at,moderation_status')
       .eq('moderation_status', 'approved')
       .order('created_at', { ascending: false });
     if (version !== listingLoadVersion) return;
@@ -1620,10 +1735,10 @@ async function loadPropertyListings() {
         const phone = /^\+?[0-9]{7,15}$/.test(listing.phone) ? listing.phone : '';
         const whatsappLink = whatsappInquiryUrl(listing);
         const firstMedia = listing.mediaDisplayUrls[0];
-        const mediaMarkup = firstMedia ? (firstMedia.isVideo
-          ? `<video class="rental-media" src="${escapeHtml(firstMedia.url)}" muted preload="metadata"></video>`
-          : `<img class="rental-media" src="${escapeHtml(firstMedia.url)}" alt="صورة الإعلان" loading="lazy">`) : '<div class="rental-icon">⌂</div>';
-        rental.innerHTML = `${mediaMarkup}<div><span>${escapeHtml(listing.property_type === 'shop' ? 'محل للإيجار' : 'عقار للإيجار')}</span><h3>${escapeHtml(listing.title)}</h3><p>${escapeHtml(listing.location)} · ${escapeHtml(listing.description)}</p><a class="contact-link whatsapp-link" href="${whatsappLink}" target="_blank" rel="noopener noreferrer">استفسار واتساب</a><button class="admin-btn del admin-only-action hidden" type="button" data-delete-listing="${escapeHtml(listing.id)}">حذف الإعلان</button></div><strong>${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} <small>ج.م / شهر</small></strong>${phone ? `<a class="rental-arrow" href="tel:${phone}" aria-label="اتصل بالمعلن">←</a>` : ''}`;
+        const mediaMarkup = firstMedia && !firstMedia.isVideo
+          ? `<img class="rental-media" src="${escapeHtml(firstMedia.url)}" alt="صورة الإعلان" loading="lazy">`
+          : '<div class="rental-icon">⌂</div>';
+        rental.innerHTML = `${mediaMarkup}<div><span>${escapeHtml(listing.property_type === 'shop' ? 'محل للإيجار' : 'عقار للإيجار')} · ${escapeHtml(listing.area_sqm)} م²</span><h3>${escapeHtml(listing.title)}</h3><p>${escapeHtml(listing.location)} · ${escapeHtml(listing.description)}</p><a class="contact-link whatsapp-link" href="${whatsappLink}" target="_blank" rel="noopener noreferrer">استفسار واتساب</a><button class="admin-btn del admin-only-action hidden" type="button" data-delete-listing="${escapeHtml(listing.id)}">حذف الإعلان</button></div><strong>${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} <small>ج.م</small></strong>${phone ? `<a class="rental-arrow" href="tel:${phone}" aria-label="اتصل بالمعلن">←</a>` : ''}`;
         rentals.appendChild(rental);
         return;
       }
@@ -1637,10 +1752,10 @@ async function loadPropertyListings() {
       const phone = /^\+?[0-9]{7,15}$/.test(listing.phone) ? listing.phone : '';
       const whatsappLink = whatsappInquiryUrl(listing);
       const firstMedia = listing.mediaDisplayUrls[0];
-      const mediaMarkup = firstMedia ? (firstMedia.isVideo
-        ? `<video class="property-media" src="${escapeHtml(firstMedia.url)}" muted preload="metadata"></video>`
-        : `<img class="property-media" src="${escapeHtml(firstMedia.url)}" alt="صورة الإعلان" loading="lazy">`) : '';
-      card.innerHTML = `<div class="property-image ${image}${mediaMarkup ? ' has-media' : ''}"><span class="listing-tag">للبيع</span>${mediaMarkup}<button class="save-button" aria-label="أضف للمفضلة">♡</button><span class="image-label">${escapeHtml(listing.location)}</span></div><div class="property-info"><div class="property-title-row"><h3>${escapeHtml(listing.title)}</h3></div><p>${escapeHtml(listing.description)}</p><div class="property-footer"><strong>${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} <small>ج.م</small></strong>${phone ? `<a class="contact-link" href="tel:${phone}">اتصل: ${escapeHtml(phone)}</a>` : '<span>رقم التواصل غير صالح</span>'}<a class="contact-link whatsapp-link" href="${whatsappLink}" target="_blank" rel="noopener noreferrer">استفسار واتساب</a><button class="admin-btn del admin-only-action hidden" type="button" data-delete-listing="${escapeHtml(listing.id)}">حذف الإعلان</button></div></div>`;
+      const mediaMarkup = firstMedia && !firstMedia.isVideo
+        ? `<img class="property-media" src="${escapeHtml(firstMedia.url)}" alt="صورة الإعلان" loading="lazy">`
+        : '';
+      card.innerHTML = `<div class="property-image ${image}${mediaMarkup ? ' has-media' : ''}"><span class="listing-tag">للبيع</span>${mediaMarkup}<button class="save-button" aria-label="أضف للمفضلة">♡</button><span class="image-label">${escapeHtml(listing.location)}</span></div><div class="property-info"><div class="property-title-row"><h3>${escapeHtml(listing.title)}</h3><span class="property-size">${escapeHtml(listing.area_sqm)} م²</span></div><p>${escapeHtml(listing.description)}</p><div class="property-footer"><strong>${escapeHtml(new Intl.NumberFormat('ar-EG').format(listing.price))} <small>ج.م</small></strong>${phone ? `<a class="contact-link" href="tel:${phone}">اتصل: ${escapeHtml(phone)}</a>` : ''}<a class="contact-link whatsapp-link" href="${whatsappLink}" target="_blank" rel="noopener noreferrer">استفسار واتساب</a><button class="admin-btn del admin-only-action hidden" type="button" data-delete-listing="${escapeHtml(listing.id)}">حذف الإعلان</button></div></div>`;
       cards.appendChild(card);
     });
     grid.prepend(cards);
@@ -1688,55 +1803,65 @@ document.getElementById('openListingBtn').addEventListener('click', () => openNe
 document.getElementById('openPropertyListingBtn').addEventListener('click', () => openNewListingForm('sale'));
 document.getElementById('openRentalListingBtn').addEventListener('click', () => openNewListingForm('rent'));
 
-async function getVideoDuration(file) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const video = document.createElement('video');
-    video.preload = 'metadata';
-    video.onloadedmetadata = () => {
-      URL.revokeObjectURL(url);
-      resolve(Number.isFinite(video.duration) ? video.duration : 0);
-    };
-    video.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error('تعذر قراءة مدة الفيديو.'));
-    };
-    video.src = url;
-  });
-}
-
 async function validateListingMedia(mediaFiles) {
-  if (mediaFiles.length > 8) throw new Error('يمكنك اختيار 8 ملفات كحد أقصى للإعلان.');
+  if (mediaFiles.length > 8) throw new Error('يمكنك اختيار 8 صور كحد أقصى للإعلان ولا تنسي صورة الشارع.');
+  const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
   for (const file of mediaFiles) {
-    const isImage = file.type.startsWith('image/');
-    const isVideo = file.type.startsWith('video/');
-    if (!isImage && !isVideo) throw new Error('يدعم الإعلان الصور ومقاطع MP4 أو WebM أو MOV فقط.');
-    if (isImage && file.size > 10 * 1024 * 1024) throw new Error(`الصورة "${file.name}" أكبر من 10 ميجابايت.`);
-    if (isVideo && file.size > 50 * 1024 * 1024) throw new Error(`الفيديو "${file.name}" أكبر من 50 ميجابايت.`);
-    if (isVideo) {
-      const duration = await getVideoDuration(file);
-      if (duration > 60) throw new Error(`الفيديو "${file.name}" أطول من 60 ثانية.`);
-    }
+    if (!allowedTypes.has(file.type)) throw new Error('يُسمح برفع الصور فقط بصيغ JPEG أو PNG أو WebP.');
+    if (file.size > 10 * 1024 * 1024) throw new Error(`الصورة "${file.name}" أكبر من 10 ميجابايت.`);
   }
 }
 
-document.getElementById('listingForm').addEventListener('submit', async (event) => {
+document.getElementById('listingForm').addEventListener('submit', async (event) =>
   event.preventDefault();
   const form = event.currentTarget;
   const submit = document.getElementById('listingSubmit');
   const mediaFiles = Array.from(document.getElementById('listingMedia').files || []);
+  const isLand = document.getElementById('listingPropertyType').value === 'land';
+  const hasSideStreet = document.getElementById('listingHasSideStreet').checked;
+  const isSeparated = document.getElementById('listingLandOwnership').value === 'separated';
   const listing = {
     title: document.getElementById('listingName').value.trim(),
     location: document.getElementById('listingLocation').value.trim(),
+    map_location: document.getElementById('listingMapLocation').value.trim(),
+    street_name: document.getElementById('listingStreetName').value.trim(),
+    street_width: Number(document.getElementById('listingStreetWidth').value),
+    side_street_name: hasSideStreet ? document.getElementById('listingSideStreetName').value.trim() : null,
+    side_street_width: hasSideStreet ? Number(document.getElementById('listingSideStreetWidth').value) : null,
     property_type: document.getElementById('listingPropertyType').value,
     listing_type: document.getElementById('listingType').value,
     price: Number(document.getElementById('listingPrice').value),
-    description: document.getElementById('listingDescription').value.trim(),
-    phone: document.getElementById('listingPhone').value.trim()
+    area_sqm: Number(document.getElementById('listingArea').value),
+    street_rooms: isLand ? null : Number(document.getElementById('listingStreetRooms').value),
+    inner_rooms: isLand ? null : Number(document.getElementById('listingInnerRooms').value),
+    bathrooms: isLand ? null : Number(document.getElementById('listingBathrooms').value),
+    kitchen_type: isLand ? null : document.getElementById('listingKitchenType').value,
+    living_room_layout: isLand ? null : document.getElementById('listingLivingRoom').value,
+    land_ownership: document.getElementById('listingLandOwnership').value,
+    separated_land_area: isSeparated ? Number(document.getElementById('listingSeparatedLandArea').value) : null,
+    description: document.getElementById('listingDescription').value.trim()
   };
-  if (listing.title.length < 3 || listing.location.length < 2 || listing.description.length < 3 ||
-      !Number.isFinite(listing.price) || listing.price <= 0 || !/^\+?[0-9]{7,15}$/.test(listing.phone)) {
-    showListingMessage('تحقق من عنوان الإعلان والمنطقة والوصف والسعر ورقم التواصل.');
+  const mapCoordinates = /^\s*(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(listing.map_location);
+  let isValidMapLocation = Boolean(mapCoordinates && Number(mapCoordinates[1]) >= -90 && Number(mapCoordinates[1]) <= 90 && Number(mapCoordinates[2]) >= -180 && Number(mapCoordinates[2]) <= 180);
+  if (!isValidMapLocation) {
+    try {
+      const mapUrl = new URL(listing.map_location);
+      isValidMapLocation = mapUrl.protocol === 'https:' && (mapUrl.hostname === 'maps.app.goo.gl' || mapUrl.hostname.endsWith('.google.com') || mapUrl.hostname === 'google.com');
+    } catch {
+      isValidMapLocation = false;
+    }
+  }
+  if (listing.title.length < 3 || listing.location.length < 2 || !isValidMapLocation ||
+      listing.street_name.length < 2 || !Number.isFinite(listing.street_width) || listing.street_width <= 0 ||
+      (hasSideStreet && (listing.side_street_name.length < 2 || !Number.isFinite(listing.side_street_width) || listing.side_street_width <= 0)) ||
+      !Number.isFinite(listing.price) || listing.price <= 0 || !Number.isFinite(listing.area_sqm) || listing.area_sqm <= 0 ||
+      (!isLand && [listing.street_rooms, listing.inner_rooms, listing.bathrooms].some(value => !Number.isInteger(value) || value < 0)) ||
+      (!isLand && !['traditional', 'open'].includes(listing.kitchen_type)) ||
+      (!isLand && !['one', 'two'].includes(listing.living_room_layout)) ||
+      !['shared', 'separated'].includes(listing.land_ownership) ||
+      (isSeparated && (!Number.isFinite(listing.separated_land_area) || listing.separated_land_area <= 0)) ||
+      listing.description.length < 3) {
+    showListingMessage('تحقق من العنوان والمنطقة والموقع على الخريطة وعروض الشوارع والسعر والمساحة وبقية تفاصيل العقار.');
     return;
   }
   if (!authClient) {
@@ -1761,10 +1886,10 @@ document.getElementById('listingForm').addEventListener('submit', async (event) 
       ? (await Promise.all((editingListing.media_urls || []).map(getStorageObjectPath))).filter(Boolean)
       : [];
     if (retainedPaths.length + mediaFiles.length > 8) {
-      throw new Error('يمكن أن يحتوي الإعلان على 8 صور أو مقاطع كحد أقصى إجمالاً.');
+      throw new Error('يمكن أن يحتوي الإعلان على 8 صور كحد أقصى إجمالاً.');
     }
     if (!isEditing) {
-      const { error } = await authClient.from('property_listings').insert({
+        const { error } = await authClient.from('property_listings').insert({
         id: listingId,
         ...listing,
         media_urls: []
