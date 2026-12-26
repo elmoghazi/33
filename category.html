@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قسم مقترح | ساحل سليم</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fbfaf6;color:#193b32}.wrap{min-height:100vh;display:grid;place-items:center;padding:32px}.card{width:min(680px,100%);background:#fff;border:1px solid #e6e7de;border-radius:16px;padding:48px;text-align:center;box-shadow:0 20px 50px #193b3212}.icon{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:#e8edde;font-size:32px}.card h1{margin:0 0 12px;font-size:32px}.card p{margin:0 0 28px;color:#788177;line-height:2}.card a{display:inline-block;background:#214c3d;color:#fff;text-decoration:none;border-radius:8px;padding:12px 20px;font-weight:bold}
+  </style>
+</head>
+<body>
+    <main class="wrap"><section class="card"><div class="icon">✳</div><h1 id="categoryTitle">قسم مقترح</h1><p id="categoryDescription">هذا القسم بانتظار الموافقة والإضافة إلى المنصة.</p><a href="index.html#categories">العودة إلى الأقسام</a></section></main>
+    <script>
+          const params = new URLSearchParams(location.search);
+          const categoryName = params.get('name')?.trim();
+          const categoryDescription = params.get('description')?.trim();
+
+          const titleEl = document.getElementById('categoryTitle');
+          const descEl = document.getElementById('categoryDescription');
+
+          if (categoryName) {
+            if (titleEl) titleEl.textContent = categoryName;
+            document.title = `${categoryName} | ساحل سليم`;
+          }
+
+          if (categoryDescription && descEl) {
+            descEl.textContent = categoryDescription;
+          }
+    </script>
+</body>
+</html>
